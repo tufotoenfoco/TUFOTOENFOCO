@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tufotoenfoco | Fotografía Deportiva en Badajoz</title>
+    <title>Galerías | TUFOTOENFOCO</title>
     
     <link rel="icon" href="https://i.imgur.com/eeVJEJB.png" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,7 +71,7 @@
             #img-seccion-sin-balon,#img-seccion-cultura { width:100% !important; height:100% !important; min-height:100% !important; max-height:none !important; object-fit:cover !important; flex:1 1 100% !important; }
             div:has(> #img-seccion-sin-balon),div:has(> #img-seccion-cultura) { height: min(72vw, 420px) !important; min-height:260px !important; align-items:stretch !important; }
 
-            .carrusel-principal { gap:14px !important; padding-left:9vw !important; padding-right:9vw !important; scroll-snap-type:x mandatory !important; scroll-behavior:smooth; }
+            .carrusel-principal { gap:14px !important; padding-left:9vw !important; padding-right:9vw !important; scroll-padding-inline:0 !important; scroll-snap-type:x mandatory !important; scroll-behavior:smooth; overscroll-behavior-x:contain; }
             .carrusel-principal > article { flex:0 0 82vw !important; width:82vw !important; max-width:380px; scroll-snap-align:center !important; scroll-snap-stop:always; }
             #prev-main,#next-main,#prev-destacadas,#next-destacadas { display:none !important; }
             .footer-slogan-band { width:calc(100% - 24px) !important; max-width:100% !important; margin:0 12px !important; padding:14px 12px !important; transform:none !important; }
@@ -245,56 +245,8 @@
 }
 </style>
 
-
-<style id="player-mobile-landscape-controls">
-/* Reproductor móvil horizontal: navegación mediante botón, sin gesto vertical obligatorio */
-#player-info-toggle, #player-buy-shortcut, #player-download-shortcut { display:none; }
-@media (max-width: 900px) and (orientation: landscape) and (max-height: 600px) {
-  #album-player-overlay { padding:0 !important; align-items:stretch !important; }
-  #album-player-overlay > div { width:100% !important; max-width:none !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; border:0 !important; }
-  #album-player-overlay > div > div:first-child { flex:0 0 auto; min-height:36px; padding:4px 12px !important; }
-  #album-player-overlay > div > div:first-child p:first-child { font-size:9px; }
-  #album-player-overlay > div > div:first-child button { padding:4px 10px !important; font-size:12px; }
-  #player-panels {
-    display:flex !important; flex-direction:column !important; flex:1 1 auto !important;
-    gap:0 !important; padding:0 !important; width:100%; min-height:0 !important;
-    overflow-x:hidden !important; overflow-y:hidden !important; overscroll-behavior:none;
-    scroll-snap-type:y mandatory; scroll-behavior:smooth; -webkit-overflow-scrolling:touch;
-    scrollbar-width:none; touch-action:pan-x;
-  }
-  #player-panels::-webkit-scrollbar { display:none; }
-  #player-photo-panel, #player-info {
-    flex:0 0 100% !important; width:100% !important; min-width:100% !important;
-    height:100% !important; min-height:100% !important; scroll-snap-align:start;
-    scroll-snap-stop:always; box-sizing:border-box;
-  }
-  #player-photo-panel { border-radius:0 !important; padding:5px 42px !important; }
-  #player-photo { max-width:100% !important; max-height:100% !important; width:auto !important; height:auto !important; object-fit:contain !important; }
-  #player-info { overflow-y:auto; justify-content:center; padding:12px 16px !important; }
-  #player-info > div { max-width:620px; width:100%; margin:auto; padding:14px !important; }
-  #player-swipe-hint, #player-info-swipe-hint { display:none !important; }
-  #album-player-overlay > div > div:last-child { flex:0 0 auto; padding:5px 8px !important; }
-  #player-controls { display:flex; flex-wrap:nowrap; align-items:center; justify-content:center; gap:8px !important; }
-  #player-controls button, #player-controls a { padding:0 !important; font-size:10px !important; white-space:nowrap; }
-  #player-pause { min-height:40px; padding:0 14px !important; }
-  #player-info-toggle, #player-buy-shortcut, #player-download-shortcut {
-    display:inline-flex !important; align-items:center; justify-content:center;
-    width:42px; height:42px; min-width:42px; border-radius:9px;
-    background:rgba(24,24,27,.95); border:1px solid rgba(255,255,255,.25);
-    color:#fff; transition:background .2s,border-color .2s;
-  }
-  /* El acceso a información usa el mismo acabado neutro que descarga */
-  #player-info-toggle { border-color:rgba(255,255,255,.35); color:#fff; gap:3px; }
-  #player-info-toggle [data-info-icon] { width:21px; height:21px; }
-  #player-info-toggle [data-info-arrow] { width:14px; height:14px; }
-  #player-buy-shortcut { border-color:#F1E933; color:#F1E933; }
-  #player-download-shortcut { border-color:rgba(255,255,255,.35); color:#fff; }
-  #player-buy-shortcut svg, #player-download-shortcut svg { width:21px; height:21px; }
-}
-</style>
-
 </head>
-<body data-page="album" class="bg-zinc-950 text-gray-200 font-sans antialiased flex flex-col min-h-screen">
+<body data-page="galerias" class="bg-zinc-950 text-gray-200 font-sans antialiased flex flex-col min-h-screen">
     <div id="pantalla-carga" class="fixed inset-0 bg-zinc-950 z-[9999] flex flex-col items-center justify-center">
         <img src="assets/LogoWebTuFotoEnFoco.png" alt="TUFOTOENFOCO" class="h-16 md:h-20 w-auto animate-latido mb-6 drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
         <div class="w-32 h-1 bg-zinc-800 rounded-full overflow-hidden"><div class="h-full bg-brand-accent w-1/3 rounded-full animate-[ping_1.5s_cubic-bezier(0,0,0.2,1)_infinite] mx-auto"></div></div>
@@ -315,9 +267,9 @@
         
         <section class="relative bg-black overflow-hidden border-b border-zinc-800 min-h-[calc(100vh-96px)] flex">
             <div class="absolute inset-0">
-                <img id="img-hero-fondo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="w-full h-full object-cover opacity-[64%] transition-opacity duration-1000">
-                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/45 to-transparent"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-black/72 via-black/36 to-transparent"></div>
+                <img id="img-hero-fondo" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" class="w-full h-full object-cover opacity-[82%] transition-opacity duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-black/27 to-transparent"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/58 via-black/22 to-transparent"></div>
             </div>
             <div class="relative max-w-[95%] 2xl:max-w-[1600px] w-full mx-auto px-4 sm:px-6 lg:px-8 pt-12 md:pt-24 flex flex-col items-start justify-start">
                 <div class="flex items-center gap-4 mb-6 mt-4">
@@ -579,7 +531,7 @@
         </div>
     </div>
 
-    <div id="modal-descarga-opciones" class="fixed inset-0 z-[400] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <div id="modal-descarga-opciones" class="fixed inset-0 z-[140] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
         <div class="bg-brand-base w-full max-w-xl rounded-2xl border border-zinc-800 shadow-2xl p-7 md:p-10 text-center relative transform scale-95 transition-transform duration-300">
             <h2 class="text-2xl md:text-3xl font-black text-white mb-3">Tu recuerdo sin logo por <span class="text-brand-accent">3€</span></h2>
             <p class="text-gray-300 mb-5">Más recuerdos, mejor precio:</p>
@@ -645,16 +597,6 @@
             const encoded = btoa(unescape(encodeURIComponent(String(id ?? ''))))
                 .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
             return `tf_${encoded}`;
-        }
-        function decodificarIdAlbum(valor) {
-            const raw = String(valor ?? '');
-            if (!raw.startsWith('tf_')) return raw; // Compatibilidad con enlaces antiguos.
-            try {
-                const base64 = raw.slice(3).replace(/-/g, '+').replace(/_/g, '/');
-                return decodeURIComponent(escape(atob(base64)));
-            } catch (_) {
-                return '';
-            }
         }
         const IMAGE_WORKER_BASE = 'https://worker.tufotoenfoco.com/';
         function urlImagenGaleria(url, evento) {
@@ -773,26 +715,31 @@
             if (!slider) return;
 
             const getCards = () => Array.from(slider.querySelectorAll(':scope > article'));
-            const moveCarouselToCenteredCard = (direction) => {
+            const nearestCardIndex = () => {
+                const cards = getCards();
+                if (!cards.length) return -1;
+                const sr = slider.getBoundingClientRect();
+                const center = sr.left + sr.width / 2;
+                let best = 0, distance = Infinity;
+                cards.forEach((card, i) => {
+                    const r = card.getBoundingClientRect();
+                    const d = Math.abs((r.left + r.width / 2) - center);
+                    if (d < distance) { distance = d; best = i; }
+                });
+                return best;
+            };
+            const centerCard = (index, behavior='smooth') => {
                 const cards = getCards();
                 if (!cards.length) return;
-                const sliderRect = slider.getBoundingClientRect();
-                const viewportCenter = sliderRect.left + slider.clientWidth / 2;
-                let currentIndex = 0;
-                let closestDistance = Infinity;
-                cards.forEach((card, index) => {
-                    const rect = card.getBoundingClientRect();
-                    const center = rect.left + rect.width / 2;
-                    const distance = Math.abs(center - viewportCenter);
-                    if (distance < closestDistance) { closestDistance = distance; currentIndex = index; }
-                });
-                const targetIndex = Math.max(0, Math.min(cards.length - 1, currentIndex + direction));
-                const target = cards[targetIndex];
-                const targetRect = target.getBoundingClientRect();
-                const delta = (targetRect.left + targetRect.width / 2) - viewportCenter;
-                slider.scrollTo({ left: slider.scrollLeft + delta, behavior: 'smooth' });
+                const target = cards[Math.max(0, Math.min(cards.length - 1, index))];
+                const sr = slider.getBoundingClientRect(), tr = target.getBoundingClientRect();
+                const delta = (tr.left + tr.width / 2) - (sr.left + sr.width / 2);
+                slider.scrollTo({ left: slider.scrollLeft + delta, behavior });
             };
-
+            const move = direction => {
+                const index = nearestCardIndex();
+                if (index >= 0) centerCard(index + direction);
+            };
             const update = () => {
                 const mobile = window.matchMedia('(max-width: 767px)').matches;
                 const overflow = slider.scrollWidth > slider.clientWidth + 2;
@@ -805,6 +752,7 @@
             if (slider.dataset.carouselInit !== 'true') {
                 slider.dataset.carouselInit = 'true';
                 let isDown = false, startX = 0, initialScroll = 0, isDragging = false;
+                let snapTimer = null, snapping = false;
                 slider.addEventListener('mousedown', e => {
                     if (e.button !== 0 || window.matchMedia('(max-width: 767px)').matches) return;
                     isDown = true; isDragging = false; startX = e.pageX; initialScroll = slider.scrollLeft;
@@ -821,16 +769,60 @@
                 slider.addEventListener('click', e => {
                     if (isDragging) { e.preventDefault(); e.stopPropagation(); isDragging = false; }
                 }, true);
-                slider.addEventListener('scroll', update, { passive: true });
+                const snapToNearestAfterTouch = () => {
+                    if (!window.matchMedia('(max-width: 767px)').matches || snapping) return;
+                    clearTimeout(snapTimer);
+                    snapTimer = setTimeout(() => {
+                        const idx = nearestCardIndex();
+                        if (idx >= 0) {
+                            snapping = true;
+                            centerCard(idx, 'smooth');
+                            setTimeout(() => { snapping = false; update(); }, 420);
+                        }
+                    }, 240);
+                };
+                slider.addEventListener('scroll', () => { update(); snapToNearestAfterTouch(); }, { passive: true });
+                slider.addEventListener('scrollend', () => {
+                    if (!window.matchMedia('(max-width: 767px)').matches || snapping) return;
+                    clearTimeout(snapTimer);
+                    const idx = nearestCardIndex();
+                    if (idx >= 0) {
+                        snapping = true;
+                        centerCard(idx, 'smooth');
+                        setTimeout(() => { snapping = false; update(); }, 420);
+                    }
+                }, { passive: true });
                 window.addEventListener('resize', update);
             }
             if (prevBtn && prevBtn.dataset.bound !== 'true') {
                 prevBtn.dataset.bound = 'true';
-                prevBtn.addEventListener('click', () => moveCarouselToCenteredCard(-1));
+                prevBtn.addEventListener('click', () => move(-1));
             }
             if (nextBtn && nextBtn.dataset.bound !== 'true') {
                 nextBtn.dataset.bound = 'true';
-                nextBtn.addEventListener('click', () => moveCarouselToCenteredCard(1));
+                nextBtn.addEventListener('click', () => move(1));
+            }
+            slider._tfeMoveCarousel = move;
+            if (!window.__tfeCarouselKeyboardBound) {
+                window.__tfeCarouselKeyboardBound = true;
+                window.addEventListener('keydown', e => {
+                    if (!['ArrowLeft','ArrowRight'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+                    const el = document.activeElement;
+                    if (el && (el.matches('input,textarea,select,[contenteditable="true"]') || el.closest('[contenteditable="true"]'))) return;
+                    const candidates = ['contenedor-galerias','contenedor-destacadas']
+                        .map(id => document.getElementById(id)).filter(Boolean)
+                        .filter(s => { const r=s.getBoundingClientRect(); return r.width>0 && r.height>0 && r.bottom>0 && r.top<window.innerHeight && r.right>0 && r.left<window.innerWidth && s.scrollWidth>s.clientWidth+2; });
+                    if (!candidates.length) return;
+                    const chosen = candidates.sort((a,b) => {
+                        const ar=a.getBoundingClientRect(), br=b.getBoundingClientRect();
+                        const ac=Math.abs((ar.top+ar.height/2)-window.innerHeight/2);
+                        const bc=Math.abs((br.top+br.height/2)-window.innerHeight/2);
+                        return ac-bc;
+                    })[0];
+                    if (typeof chosen._tfeMoveCarousel !== 'function') return;
+                    e.preventDefault();
+                    chosen._tfeMoveCarousel(e.key === 'ArrowRight' ? 1 : -1);
+                });
             }
             requestAnimationFrame(update);
         }
@@ -1259,7 +1251,7 @@
                 const imgFondoPortada = document.getElementById('img-hero-fondo');
                 if(imgFondoPortada && data.imgPortada && String(data.imgPortada).trim() !== '') {
                     imgFondoPortada.src = data.imgPortada;
-                    imgFondoPortada.className = "w-full h-full object-cover opacity-[64%] transition-opacity duration-1000";
+                    imgFondoPortada.className = "w-full h-full object-cover opacity-[82%] transition-opacity duration-1000";
                 }
 
                 window.categoriasDisponibles = data.categorias || [];
@@ -1268,13 +1260,6 @@
                 const gals = (data.galerias || []).filter(g => String(g.ID_Evento || '').trim() !== '').sort(compararFechaDescendente);
                 gals.forEach((ev, idx) => { ev._id = idx; window.eventosGlobal[idx] = ev; });
                 if (pageMode) { document.getElementById('main-content-sections')?.classList.add('hidden'); if(pageMode==='album') await renderAlbumPage(gals); else renderDynamicPage(pageMode,gals); }
-
-                if (pageMode === 'album') {
-                    document.getElementById('main-header')?.classList.remove('hidden');
-                    document.getElementById('main-footer')?.classList.remove('hidden');
-                    if (splash) { splash.classList.add('fade-out-splash'); setTimeout(() => splash.style.display = 'none', 600); }
-                    return;
-                }
                 
                 const pr = gals.filter(g => checkIsTrue(g.Ultimas_galerias));
                 const dest = gals.filter(g => checkIsTrue(g.Destacadas) || checkIsTrue(g['Categorías destacadas']) || checkIsTrue(g.N));
@@ -1387,244 +1372,16 @@
         }
 
 
-
         async function renderAlbumPage(gals){
-            const root=document.getElementById('dynamic-page');
-            if(!root)return;
-            root.classList.remove('hidden');
-            const id=decodificarIdAlbum(new URLSearchParams(location.search).get('id')||'');
+            const root=document.getElementById('dynamic-page');const id=new URLSearchParams(location.search).get('id')||'';
             const ev=gals.find(g=>String(g.ID_Evento)===id);
-            if(!ev){root.innerHTML='<section class="max-w-5xl mx-auto px-6 py-24 text-center"><h1 class="text-3xl font-bold text-white">Álbum no encontrado</h1><p class="text-gray-400 mt-3">No se ha encontrado el evento solicitado.</p><a href="galerias.html?tipo=categorias" class="inline-block mt-6 text-brand-accent">Volver a categorías</a></section>';return;}
-            eventoModalActual=ev;
-            let omitirVistaAlbum=false;
-            try{const skipKey='tfe_stats_skip_album_view_'+id;const stamp=Number(sessionStorage.getItem(skipKey)||0);if(stamp&&Date.now()-stamp<120000)omitirVistaAlbum=true;sessionStorage.removeItem(skipKey);}catch(err){}
-            if(!omitirVistaAlbum)tfeRegistrarEstadistica('view',ev,'album_completo');
-            const cat=categoriaEfectiva(ev);
-            const categoryHref=['sin balón','sin balon'].includes(normalizarCategoria(cat))?'sin-balon.html':normalizarCategoria(cat)==='cultura'?'cultura.html':'categoria.html?cat='+encodeURIComponent(cat);
-            const photos=await fetchFotosDesdeBackblaze(id);
-            const available=photos.length?photos:(ev.Foto_Cabecera?[ev.Foto_Cabecera]:[]);
-            const declared=Number(ev.Total_Fotos);
-            const limit=Number.isFinite(declared)&&declared>0?Math.min(available.length,Math.floor(declared)):available.length;
-            const all=available.slice(0,limit);
-            const total=all.length;
-            if(!all.length){root.innerHTML='<section class="max-w-5xl mx-auto px-6 py-24 text-center"><h1 class="text-3xl font-bold text-white">Este álbum todavía no tiene fotografías disponibles</h1><a href="'+categoryHref+'" class="inline-block mt-6 text-brand-accent">Volver a la categoría</a></section>';return;}
-            const same=gals.filter(g=>normalizarCategoria(categoriaEfectiva(g))===normalizarCategoria(cat));
-            const idx=same.findIndex(g=>String(g.ID_Evento)===id);
-            const next=same[idx+1];
-            let page=0,selected=0,playTimer=null,isPlaying=false,playerOpen=false;
-            const perPage=16;
-            const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            const linkCompra=String(ev.Link_Compra||'').trim();
-            const free=checkIsTrue(ev.Descarga_Gratis ?? ev.Descarga ?? ev['Descarga gratis']);
-            const descripcion=String(ev.Descripcion_Larga||'').trim();
-            const resultados=String(ev.Resultados||'').trim();
-            const fotosTotal=all.length;
-            const nombreFoto=(url,n)=>{try{const p=new URL(url,location.href).pathname.split('/').pop();return decodeURIComponent(p||`${id}_${n+1}`);}catch(e){return `${id}_${n+1}`;}};
-            const metadata=()=>`<div class="album-meta-card rounded-xl border border-zinc-700 bg-zinc-900/95 p-5 shadow-[0_0_18px_rgba(241,233,51,0.10)] backdrop-blur"><p class="text-brand-accent text-[11px] uppercase tracking-[.2em] font-bold mb-3">Información de la fotografía</p><p id="album-photo-name" class="text-white font-bold break-all">${safe(nombreFoto(all[0],0))}</p><p class="text-white mt-2 font-semibold">${safe(ev.Titulo||'')}</p><div class="mt-3 space-y-2 text-sm text-gray-300"><p><span class="text-brand-accent">Fecha</span> · ${safe(ev.Fecha||'—')}</p><p><span class="text-brand-accent">Lugar</span> · ${safe(ev.Lugar||'—')}</p></div><div class="flex flex-col gap-2 mt-4">${free?'<button id="album-free-download" type="button" class="w-full px-4 py-3 border border-zinc-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:border-brand-accent hover:text-brand-accent">Descargar gratis con marca de agua</button>':''}${/^https?:\/\//i.test(linkCompra)?`<a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="tfe-buy-link block text-center px-4 py-3 bg-brand-accent text-black rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-white">Tu recuerdo sin logotipo</a>`:''}</div></div>`;
-            root.innerHTML=`<section class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen">
-              <nav class="text-sm mb-5"><a href="galerias.html?tipo=categorias" class="text-brand-accent hover:text-white">Categorías</a><span class="mx-2 text-gray-500">/</span><a href="${categoryHref}" class="text-brand-accent hover:text-white">${safe(cat)}</a></nav>
-              <h1 class="text-3xl md:text-5xl font-black text-white">${safe(ev.Titulo||'')}</h1>
-              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-brand-accent"><span>${safe(ev.Fecha||'')}</span><span class="text-zinc-600">|</span><span>${safe(ev.Lugar||'')}</span><span class="text-zinc-600">|</span><span>${fotosTotal} fotografías</span></div>
-              ${descripcion?`<p class="text-white text-base md:text-lg leading-relaxed mt-5 max-w-5xl whitespace-pre-line">${safe(descripcion)}</p>`:''}
-              ${resultados?`<p class="text-brand-accent text-sm md:text-base leading-relaxed mt-2 max-w-5xl whitespace-pre-line">${safe(resultados)}</p>`:''}
-              ${/^https?:\/\//i.test(linkCompra)?`<div class="mt-7 border-y border-zinc-800 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><p class="text-gray-300 text-sm md:text-base">Tu apoyo me permite seguir capturando momentos y creando recuerdos. ¡Gracias!</p><a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 bg-brand-accent text-black font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white transition-colors">Tu recuerdo sin logotipo · descárgalo aquí</a></div>`:''}
-              <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 mt-8 items-start">
-                <div>
-                  <div class="relative bg-black rounded-xl overflow-hidden min-h-[300px] md:min-h-[65vh] flex items-center justify-center border border-zinc-800 shadow-none">
-                    <img id="album-main-photo" src="${urlImagenGaleria(all[0],ev)}" alt="${safe(ev.Titulo||'Fotografía del álbum')}" class="max-w-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500" title="Pulsa para ver los datos de esta fotografía">
-                    
-                    <button id="album-photo-prev" type="button" aria-label="Fotografía anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/70 border border-white/30 text-white rounded-full w-12 h-12 text-2xl hover:bg-brand-accent hover:text-black">‹</button>
-                    <button id="album-photo-next" type="button" aria-label="Fotografía siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 bg-black/70 border border-white/30 text-white rounded-full w-12 h-12 text-2xl hover:bg-brand-accent hover:text-black">›</button>
-                  </div>
-                  <div class="mt-3 flex items-center justify-between gap-3"><button id="album-play" type="button" class="px-5 py-3 border border-brand-accent text-brand-accent rounded-lg hover:bg-brand-accent hover:text-black text-xs font-bold uppercase tracking-wider">▶ Reproducir presentación</button><span id="album-photo-position" class="text-sm text-gray-300">1 / ${all.length}</span></div>
-                </div>
-                <aside class="space-y-4"><div id="album-photo-details" class="hidden">${metadata()}</div></aside>
-              </div>
-              <div id="album-thumbs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-5"></div>
-              <div class="flex justify-start mt-3"><p id="album-counter" class="text-sm text-brand-accent font-semibold">${Math.min(perPage,all.length)} de ${fotosTotal} fotografías</p></div>
-              <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
-                <button id="album-prev" type="button" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent disabled:opacity-30 disabled:cursor-not-allowed">Atrás</button>
-                <a href="${categoryHref}" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent">Volver a la categoría</a>
-                <button id="album-next" type="button" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent disabled:opacity-30 disabled:cursor-not-allowed">Siguiente</button>
-                ${next?`<a href="album.html?id=${codificarIdAlbum(next.ID_Evento)}" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent">Siguiente evento</a>`:'<span class="px-5 py-3 rounded-md border border-zinc-800 text-zinc-600 cursor-not-allowed" aria-disabled="true">Siguiente evento</span>'}
-              </div>
-            </section>
-            <div id="album-player-overlay" class="fixed inset-0 z-[300] hidden items-center justify-center bg-black/95 backdrop-blur-lg p-4 opacity-0 transition-opacity duration-500">
-              <div class="relative w-full max-w-[1500px] h-[92vh] bg-zinc-950 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col">
-                <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-800"><div><p class="text-brand-accent text-xs uppercase tracking-[.2em] font-bold">Presentación del álbum</p><p id="player-position" class="text-gray-400 text-xs mt-1"></p></div><button id="player-close" class="px-4 py-2 border border-zinc-700 rounded-lg text-white hover:border-brand-accent">Cerrar ×</button></div>
-                <div id="player-panels" class="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-4 p-4">
-                  <div id="player-photo-panel" class="relative flex items-center justify-center min-h-0 bg-black rounded-xl overflow-hidden"><img id="player-photo" src="" class="max-w-full max-h-full object-contain opacity-100 transition-opacity duration-700">
-                    <button id="player-prev" aria-label="Fotografía anterior" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 border border-white/30 text-white w-11 h-11 text-2xl">‹</button><button id="player-next" aria-label="Fotografía siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-black/70 border border-white/30 text-white w-11 h-11 text-2xl">›</button>
-                  </div>
-                  <aside id="player-info" class="relative flex flex-col justify-center"></aside>
-                </div>
-                <div class="px-5 py-3 border-t border-zinc-800"><div id="player-controls" class="flex flex-wrap items-center justify-center gap-2"><button id="player-info-toggle" type="button" aria-label="Ver información de la fotografía" title="Ver información de la fotografía" class="hidden"><svg data-info-arrow viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 14 5-5 5 5"/></svg><svg data-info-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></button><button id="player-pause" class="px-6 py-2 bg-brand-accent text-black rounded-lg font-bold text-xs uppercase tracking-wider">Ⅱ Pausar</button>${/^https?:\/\//i.test(linkCompra)?`<a id="player-buy-shortcut" href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" aria-label="Comprar fotografía" title="Comprar fotografía"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></a>`:''}${free?'<button id="player-download-shortcut" type="button" aria-label="Descargar fotografía" title="Descargar fotografía"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg></button>':''}</div></div>
-              </div>
-            </div>`;
-            // Visor de fotografía para móvil y escritorio.
-            const mobilePhotoOverlay=document.createElement('div');
-            mobilePhotoOverlay.id='album-mobile-photo-overlay';
-            mobilePhotoOverlay.className='fixed inset-0 z-[99990] hidden items-center justify-center bg-black/95 p-3 md:p-6';
-            mobilePhotoOverlay.innerHTML=`<div class="flex h-full w-full flex-col items-center">
-              <div class="flex w-full shrink-0 items-center justify-end pt-[max(4px,env(safe-area-inset-top))] pb-2">
-                <button type="button" id="album-mobile-photo-close" aria-label="Cerrar fotografía" class="rounded-full border border-brand-accent bg-brand-accent px-4 py-2 text-black text-2xl leading-none hover:bg-white hover:border-white transition-colors">×</button>
-              </div>
-              <div id="album-mobile-photo-stage" class="relative flex min-h-0 flex-1 w-full items-center justify-center gap-2 md:gap-2 touch-pan-y">
-                <button type="button" id="album-overlay-prev" aria-label="Fotografía anterior" class="hidden md:flex absolute top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/70 text-white w-12 h-12 text-3xl hover:bg-brand-accent hover:text-black">‹</button>
-                <div class="min-w-0 min-h-0 flex-1 w-full h-full flex items-center justify-center">
-                  <img id="album-mobile-photo-image" src="" alt="Fotografía ampliada" class="max-h-full max-w-full object-contain select-none" draggable="false">
-                </div>
-                <button type="button" id="album-overlay-next" aria-label="Fotografía siguiente" class="hidden md:flex absolute top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/70 text-white w-12 h-12 text-3xl hover:bg-brand-accent hover:text-black">›</button>
-              </div>
-              <div class="flex w-full shrink-0 items-center justify-center gap-3 pt-3 pb-[max(8px,env(safe-area-inset-bottom))]">
-                ${free?'<button type="button" id="album-mobile-photo-download" class="rounded-lg bg-zinc-700 px-5 py-3 text-xs font-bold uppercase tracking-wider text-white">Descargar</button>':''}
-                ${/^https?:\/\//i.test(linkCompra)?`<a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-brand-accent px-5 py-3 text-xs font-black uppercase tracking-wider text-black">Comprar</a>`:''}
-              </div>
-            </div>`;
-            document.body.appendChild(mobilePhotoOverlay);
-            const mobilePhotoImage=document.getElementById('album-mobile-photo-image');
-            let mobileOverlayScrollY=0;
-            const openMobilePhoto=()=>{
-                mobileOverlayScrollY=window.scrollY;
-                mobilePhotoImage.src=urlImagenGaleria(all[selected],ev);
-                mobilePhotoOverlay.classList.remove('hidden');
-                mobilePhotoOverlay.classList.add('flex');
-            };
-            const closeMobilePhoto=()=>{
-                mobilePhotoOverlay.classList.add('hidden');
-                mobilePhotoOverlay.classList.remove('flex');
-                window.scrollTo({top:mobileOverlayScrollY,behavior:'auto'});
-            };
-            const mobilePhotoClose=document.getElementById('album-mobile-photo-close');
-            mobilePhotoClose.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();closeMobilePhoto();});
-            mobilePhotoOverlay.addEventListener('click',e=>{
-                if(mobilePhotoOverlay.classList.contains('hidden'))return;
-                // La foto y los controles interactivos no deben cerrar el visor.
-                if(e.target.closest('#album-mobile-photo-image, #album-mobile-photo-close, #album-overlay-prev, #album-overlay-next, #album-mobile-photo-download, a'))return;
-                closeMobilePhoto();
-            });
-            document.addEventListener('keydown',e=>{
-                if(mobilePhotoOverlay.classList.contains('hidden'))return;
-                if(e.key==='Escape'){closeMobilePhoto();return;}
-                if(e.key==='ArrowRight'){e.preventDefault();selectPhoto(selected+1);}
-                if(e.key==='ArrowLeft'){e.preventDefault();selectPhoto(selected-1);}
-            });
-            const main=document.getElementById('album-main-photo');
-            const details=document.getElementById('album-photo-details');
-            const stopPlay=()=>{if(playTimer){clearInterval(playTimer);playTimer=null;}isPlaying=false;const b=document.getElementById('player-pause');if(b)b.textContent='▶ Reanudar';};
-            const photoInfoHtml=()=>`<div class="rounded-xl border border-zinc-700 bg-zinc-900/95 p-5"><p class="text-brand-accent text-[11px] uppercase tracking-[.2em] font-bold mb-3">Información de la fotografía</p><p class="text-white font-bold break-all">${safe(nombreFoto(all[selected],selected))}</p><p class="text-white mt-2 font-semibold">${safe(ev.Titulo||'')}</p><div class="mt-3 space-y-2 text-sm text-gray-300"><p><span class="text-brand-accent">Fecha</span> · ${safe(ev.Fecha||'—')}</p><p><span class="text-brand-accent">Lugar</span> · ${safe(ev.Lugar||'—')}</p></div><div class="flex flex-col gap-2 mt-4">${free?'<button type="button" id="player-free-download" class="w-full px-4 py-3 border border-zinc-600 text-white rounded-lg text-xs font-bold uppercase">Descargar gratis con marca de agua</button>':''}${/^https?:\/\//i.test(linkCompra)?`<a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="tfe-buy-link block text-center px-4 py-3 bg-brand-accent text-black rounded-lg text-xs font-bold uppercase">Tu recuerdo sin logotipo</a>`:''}</div></div>`;
-            const downloadSelected=()=>{
-                if(playerOpen && isPlaying) stopPlay();
-                arrayFotosActuales=all;
-                indexFotoActual=selected;
-                eventoModalActual=ev;
-                urlCompraActual=linkCompra;
-                const hasPurchaseLink=/^https?:\/\//i.test(linkCompra);
-                // Igualar el comportamiento de las tarjetas: solo mostrar la confirmación
-                // cuando el evento dispone de un enlace de compra válido en la columna Q.
-                if(!hasPurchaseLink){
-                    tfeRegistrarEstadistica('free',eventoModalActual,'descarga_gratis');
-                    descargarFotoSeleccionada();
-                    return;
-                }
-                const buy=document.getElementById('descarga-opcion-compra');
-                buy.href=linkCompra;
-                buy.classList.remove('hidden');
-                const options=document.getElementById('modal-descarga-opciones');
-                if(options.parentElement!==document.body) document.body.appendChild(options);
-                options.style.zIndex='99999';
-                options.classList.remove('hidden');
-                options.classList.add('flex');
-                toggleModal(options,true);
-            };
-            document.getElementById('album-mobile-photo-download')?.addEventListener('click',downloadSelected);
-            const updateDetails=()=>{document.getElementById('album-photo-details').innerHTML=photoInfoHtml();document.getElementById('album-photo-details').classList.remove('hidden');};
-            const updateMain=()=>{if(!mobilePhotoOverlay.classList.contains('hidden')){mobilePhotoImage.src=urlImagenGaleria(all[selected],ev);requestAnimationFrame(positionOverlayArrows);}main.style.opacity='0.25';const url=urlImagenGaleria(all[selected],ev);const preload=new Image();preload.onload=()=>{main.src=url;main.style.opacity='1';};preload.onerror=()=>{main.src=placeholderImagen;main.style.opacity='1';};preload.src=url;document.getElementById('album-photo-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('album-photo-prev').classList.toggle('hidden',selected===0);document.getElementById('album-photo-next').classList.toggle('hidden',selected===all.length-1);document.getElementById('album-overlay-prev').classList.toggle('opacity-30',selected===0);document.getElementById('album-overlay-prev').disabled=selected===0;document.getElementById('album-overlay-next').classList.toggle('opacity-30',selected===all.length-1);document.getElementById('album-overlay-next').disabled=selected===all.length-1;if(!details.classList.contains('hidden'))updateDetails();};
-            const draw=()=>{const start=page*perPage,end=Math.min(start+perPage,all.length),holder=document.getElementById('album-thumbs');
-                document.getElementById('album-counter').textContent=`${end} de ${fotosTotal} fotografías`;
-                if(Number(holder.dataset.page)!==page){holder.dataset.page=String(page);holder.innerHTML=all.slice(start,end).map((url,i)=>`<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 border-transparent bg-zinc-800 transition-all" data-photo="${start+i}" aria-label="Ver fotografía ${start+i+1}"><img src="${urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='${placeholderImagen}'"></button>`).join('');}
-                holder.querySelectorAll('button').forEach(b=>{const active=Number(b.dataset.photo)===selected;b.classList.toggle('border-brand-accent',active);b.classList.toggle('border-[3px]',active);b.classList.toggle('shadow-[0_0_0_2px_rgba(241,233,51,0.45),0_0_18px_rgba(241,233,51,0.55)]',active);});
-                document.getElementById('album-prev').disabled=page===0;document.getElementById('album-next').disabled=end>=all.length;
-            };
-            const selectPhoto=(n)=>{selected=Math.max(0,Math.min(all.length-1,n));page=Math.floor(selected/perPage);updateMain();draw();};
-            let mobileTouchStartX=0,mobileTouchStartY=0;
-            const mobilePhotoStage=document.getElementById('album-mobile-photo-stage');
-            const overlayPrev=document.getElementById('album-overlay-prev');
-            const overlayNext=document.getElementById('album-overlay-next');
-            const positionOverlayArrows=()=>{
-                if(window.innerWidth<768)return;
-                const stageRect=mobilePhotoStage.getBoundingClientRect();
-                const photoRect=mobilePhotoImage.getBoundingClientRect();
-                const margin=8;
-                overlayPrev.style.left=Math.max(4,photoRect.left-stageRect.left-overlayPrev.offsetWidth-margin)+'px';
-                overlayNext.style.right=Math.max(4,stageRect.right-photoRect.right-overlayNext.offsetWidth-margin)+'px';
-            };
-            mobilePhotoImage.addEventListener('load',positionOverlayArrows);
-            window.addEventListener('resize',positionOverlayArrows);
-            document.getElementById('album-overlay-prev').addEventListener('click',()=>selectPhoto(selected-1));
-            document.getElementById('album-overlay-next').addEventListener('click',()=>selectPhoto(selected+1));
-            mobilePhotoStage.addEventListener('touchstart',e=>{if(e.touches.length===1){mobileTouchStartX=e.touches[0].clientX;mobileTouchStartY=e.touches[0].clientY;}},{passive:true});
-            mobilePhotoStage.addEventListener('touchend',e=>{if(!e.changedTouches.length||mobilePhotoOverlay.classList.contains('hidden'))return;const dx=e.changedTouches[0].clientX-mobileTouchStartX;const dy=e.changedTouches[0].clientY-mobileTouchStartY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.25){if(dx<0&&selected<all.length-1)selectPhoto(selected+1);else if(dx>0&&selected>0)selectPhoto(selected-1);}},{passive:true});
-            main.addEventListener('click',(e)=>{e.stopPropagation();stopPlay();openMobilePhoto();});
-            details.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download, #player-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();return;}e.stopPropagation();});
-            root.addEventListener('click',e=>{if(!e.target.closest('#album-main-photo')&&!e.target.closest('#album-photo-details'))details.classList.add('hidden');});
-            document.addEventListener('click',e=>{if(!root.contains(e.target))details.classList.add('hidden');});
-            document.getElementById('album-thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;stopPlay();selected=Number(b.dataset.photo);updateMain();draw();openMobilePhoto();});
-            root.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();}});
-            document.getElementById('player-info').addEventListener('click',e=>{if(e.target.closest('#player-free-download'))downloadSelected();});
-            document.getElementById('player-download-shortcut')?.addEventListener('click',downloadSelected);
-            document.getElementById('album-photo-prev').addEventListener('click',()=>{stopPlay();selectPhoto(selected-1);});
-            document.getElementById('album-photo-next').addEventListener('click',()=>{stopPlay();selectPhoto(selected+1);});
-            document.getElementById('album-prev').addEventListener('click',()=>{if(page>0){stopPlay();page--;selected=Math.min(page*perPage,all.length-1);updateMain();draw();}});
-            document.getElementById('album-next').addEventListener('click',()=>{if((page+1)*perPage<all.length){stopPlay();page++;selected=page*perPage;updateMain();draw();}});
-            const overlay=document.getElementById('album-player-overlay'),playerPhoto=document.getElementById('player-photo');
-            const playerPanels=document.getElementById('player-panels');
-            const isCompactLandscape=()=>window.matchMedia('(max-width: 900px) and (orientation: landscape) and (max-height: 600px)').matches;
-            const infoToggle=document.getElementById('player-info-toggle');
-            let infoPanelVisible=false;
-            const setInfoPanelVisible=(visible)=>{
-                infoPanelVisible=!!visible;
-                if(infoPanelVisible && isPlaying)stopPlay();
-                playerPanels.scrollTo({top:infoPanelVisible?playerPanels.clientHeight:0,behavior:'smooth'});
-                if(infoToggle){
-                    const arrow=infoToggle.querySelector('[data-info-arrow]');
-                    const icon=infoToggle.querySelector('[data-info-icon]');
-                    if(arrow)arrow.innerHTML=infoPanelVisible
-                        ?'<path d="m7 10 5 5 5-5"/>'
-                        :'<path d="m7 14 5-5 5 5"/>';
-                    if(icon)icon.innerHTML=infoPanelVisible
-                        ?'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/>'
-                        :'<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>';
-                    const label=infoPanelVisible?'Volver a la fotografía':'Ver información de la fotografía';
-                    infoToggle.setAttribute('aria-label',label);infoToggle.title=label;
-                }
-            };
-            infoToggle?.addEventListener('click',()=>setInfoPanelVisible(!infoPanelVisible));
-
-            // Gesto vertical deliberado: subir para abrir la información y bajar para volver a la foto.
-            let playerTouchStart=null;
-            playerPanels.addEventListener('touchstart',(event)=>{
-                if(!isCompactLandscape() || event.touches.length!==1)return;
-                playerTouchStart={x:event.touches[0].clientX,y:event.touches[0].clientY};
-            },{passive:true});
-            playerPanels.addEventListener('touchend',(event)=>{
-                if(!isCompactLandscape() || !playerTouchStart || event.changedTouches.length!==1){playerTouchStart=null;return;}
-                const dx=event.changedTouches[0].clientX-playerTouchStart.x;
-                const dy=event.changedTouches[0].clientY-playerTouchStart.y;
-                playerTouchStart=null;
-                if(Math.abs(dy)<65 || Math.abs(dy)<Math.abs(dx)*1.25)return;
-                if(dy<0 && !infoPanelVisible)setInfoPanelVisible(true);
-                else if(dy>0 && infoPanelVisible)setInfoPanelVisible(false);
-            },{passive:true});
-            playerPanels.addEventListener('touchcancel',()=>{playerTouchStart=null;},{passive:true});
-            const updatePlayer=()=>{playerPhoto.style.opacity='0';setTimeout(()=>{playerPhoto.src=urlImagenGaleria(all[selected],ev);playerPhoto.style.opacity='1';},250);document.getElementById('player-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('player-info').innerHTML=photoInfoHtml();document.getElementById('player-prev').classList.toggle('hidden',selected===0);document.getElementById('player-next').classList.toggle('hidden',selected===all.length-1);};
-            const closePlayer=()=>{stopPlay();overlay.classList.add('opacity-0');setTimeout(()=>{overlay.classList.add('hidden');overlay.classList.remove('flex');},500);};
-            document.getElementById('album-play').addEventListener('click',()=>{if(selected>=all.length-1){selected=0;page=0;updateMain();draw();}playerOpen=true;overlay.classList.remove('hidden');overlay.classList.add('flex');infoPanelVisible=false;if(infoToggle){const arrow=infoToggle.querySelector('[data-info-arrow]');const icon=infoToggle.querySelector('[data-info-icon]');if(arrow)arrow.innerHTML='<path d="m7 14 5-5 5 5"/>';if(icon)icon.innerHTML='<circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/>';infoToggle.setAttribute('aria-label','Ver información de la fotografía');infoToggle.title='Ver información de la fotografía';}playerPanels.scrollTop=0;playerPanels.scrollLeft=0;requestAnimationFrame(()=>{playerPanels.scrollTop=0;playerPanels.scrollLeft=0;overlay.classList.remove('opacity-0');});updatePlayer();isPlaying=true;document.getElementById('player-pause').textContent='Ⅱ Pausar';playTimer=setInterval(()=>{if(selected>=all.length-1){stopPlay();return;}selected++;page=Math.floor(selected/perPage);updateMain();draw();updatePlayer();},2000);});
-            document.getElementById('player-close').addEventListener('click',closePlayer);
-            document.getElementById('player-pause').addEventListener('click',()=>{if(isPlaying){stopPlay();}else{isPlaying=true;document.getElementById('player-pause').textContent='Ⅱ Pausar';playTimer=setInterval(()=>{if(selected>=all.length-1){stopPlay();return;}selected++;page=Math.floor(selected/perPage);updateMain();draw();updatePlayer();},2000);}});
-            document.getElementById('player-prev').addEventListener('click',()=>{if(selected>0){selected--;page=Math.floor(selected/perPage);updateMain();draw();updatePlayer();}});
-            document.getElementById('player-next').addEventListener('click',()=>{if(selected<all.length-1){selected++;page=Math.floor(selected/perPage);updateMain();draw();updatePlayer();}});
-            updateMain();draw();
+            if(!ev){root.innerHTML='<section class="max-w-5xl mx-auto px-6 py-24 text-center"><h1 class="text-3xl font-bold text-white">Álbum no encontrado</h1><a href="galerias.html?tipo=categorias" class="inline-block mt-6 text-brand-accent">Volver a categorías</a></section>';return;}
+            const cat=categoriaEfectiva(ev);const categoryHref=['sin balón','sin balon'].includes(normalizarCategoria(cat))?'sin-balon.html':normalizarCategoria(cat)==='cultura'?'cultura.html':'categoria.html?cat='+encodeURIComponent(cat);
+            const photos=await fetchFotosDesdeBackblaze(id);const all=photos.length?photos:(ev.Foto_Cabecera?[ev.Foto_Cabecera]:[]);const total=Number(ev.Total_Fotos)||all.length||0;let page=0,selected=0;const perPage=16;
+            const same=gals.filter(g=>normalizarCategoria(categoriaEfectiva(g))===normalizarCategoria(cat));const idx=same.findIndex(g=>String(g.ID_Evento)===id);const next=same[idx+1];
+            root.innerHTML=`<section class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen"><nav class="text-sm text-gray-400 mb-5"><a href="galerias.html?tipo=categorias" class="hover:text-brand-accent">Categorías</a><span class="mx-2">/</span><a href="${categoryHref}" class="hover:text-brand-accent">${cat}</a></nav><h1 class="text-3xl md:text-5xl font-black text-white">${ev.Titulo||''}</h1><div class="text-gray-400 mt-3 flex flex-wrap gap-x-4 gap-y-1"><span>${ev.Fecha||''}</span><span>${ev.Lugar||''}</span><span>${total} fotografías</span></div><p class="text-gray-300 text-base md:text-lg leading-relaxed mt-5 max-w-5xl">${ev.Descripcion_Larga||''}</p>${String(ev.Resultados||'').trim()?`<p class="text-brand-accent text-sm md:text-base leading-relaxed mt-2 max-w-5xl">${ev.Resultados}</p>`:''}<div class="mt-8 bg-black rounded-xl overflow-hidden flex items-center justify-center min-h-[300px] md:min-h-[65vh]"><img id="album-main-photo" src="${urlImagenGaleria(all[0]||svgCamara,ev)}" alt="${ev.Titulo||'Fotografía del álbum'}" class="max-w-full max-h-[75vh] object-contain"></div><div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-zinc-800 py-4">${/^https?:\/\//i.test(String(ev.Link_Compra||''))?`<p class="text-gray-300 text-sm md:text-base">Tu apoyo me permite seguir capturando momentos y creando recuerdos.</p><a href="${ev.Link_Compra}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 bg-brand-accent text-black font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white">Tu recuerdo sin logo · descárgalo aquí</a>`:''}</div><div class="flex flex-wrap items-center justify-between gap-3 mt-7"><p id="album-counter" class="text-sm text-gray-300 font-semibold">${Math.min(perPage,total)} de ${total} archivos</p><div class="flex gap-2"><button id="album-prev" class="px-5 py-2 rounded-md border border-zinc-700 text-white disabled:opacity-30">Atrás</button><button id="album-next" class="px-5 py-2 rounded-md bg-brand-accent text-black font-bold disabled:opacity-30">Siguiente</button></div></div><div id="album-thumbs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-5"></div><div class="flex flex-wrap justify-between gap-3 mt-10 border-t border-zinc-800 pt-6"><a href="${categoryHref}" class="px-5 py-3 border border-zinc-700 rounded-md text-white hover:border-brand-accent">Volver a la categoría</a>${next?`<a href="album.html?id=${codificarIdAlbum(next.ID_Evento)}" class="px-5 py-3 bg-brand-accent text-black font-bold rounded-md">Siguiente evento</a>`:'<span></span>'}</div></section>`;
+            const draw=()=>{const start=page*perPage,end=Math.min(start+perPage,all.length);document.getElementById('album-counter').textContent=`${Math.min((page+1)*perPage,total)} de ${total} archivos`;document.getElementById('album-thumbs').innerHTML=all.slice(start,end).map((url,i)=>`<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 ${start+i===selected?'border-brand-accent':'border-transparent'}" data-photo="${start+i}"><img src="${urlImagenGaleria(url,ev)}" loading="lazy" class="w-full h-full object-cover"></button>`).join('');document.getElementById('album-prev').disabled=page===0;document.getElementById('album-next').disabled=end>=all.length;document.querySelectorAll('#album-thumbs button').forEach(b=>b.addEventListener('click',()=>{selected=Number(b.dataset.photo);document.getElementById('album-main-photo').src=urlImagenGaleria(all[selected],ev);draw();}));};
+            document.getElementById('album-prev').addEventListener('click',()=>{if(page>0){page--;draw();}});document.getElementById('album-next').addEventListener('click',()=>{if((page+1)*perPage<all.length){page++;selected=page*perPage;document.getElementById('album-main-photo').src=urlImagenGaleria(all[selected],ev);draw();}});draw();
         }
 
         function normalizarCategoria(v){return String(v||'').trim().toLocaleLowerCase('es');}
@@ -1646,14 +1403,29 @@
             const target = normalizarCategoria(cat);
             return target && categoriasParaTarjeta(g).some(categoria => normalizarCategoria(categoria) === target);
         }
+
         function renderDynamicPage(mode,gals){
             const root=document.getElementById('dynamic-page');if(!root)return;root.classList.remove('hidden');
             const params=new URLSearchParams(location.search); if(mode==='galerias') mode=params.get('tipo')==='categorias'?'categorias':'todas'; const category=mode==='categoria'?(params.get('cat')||''):'';
-            const cats=[...new Set([...(window.categoriasOrdenadas||[]),...(window.categoriasDisponibles||[]),...(window.categoriasMasDeportesOrdenadas||[]),...gals.flatMap(g=>categoriasParaTarjeta(g))].map(v=>String(v||'').trim()).filter(Boolean))].filter(cat=>!['sin balon','cultura','mas deportes'].includes(normalizarCategoria(cat)));
+            const cats=[...new Set([...(window.categoriasOrdenadas||[]),...(window.categoriasDisponibles||[]),...(window.categoriasMasDeportesOrdenadas||[]),...gals.flatMap(g=>categoriasParaTarjeta(g))].map(v=>String(v||'').trim()).filter(Boolean))].filter(cat=>!['sin balon','cultura','mas deportes'].includes(normalizarCategoria(cat).normalize('NFD').replace(/[\u0300-\u036f]/g,''))&&gals.some(g=>albumPerteneceCategoria(g,cat))); cats.sort((a,b)=>fechaRecienteCategoria(b,gals)-fechaRecienteCategoria(a,gals));
             if(mode==='categorias'){
-                const cols=cats.length<=4?2:(cats.length<=6?3:(cats.length<=8?4:(cats.length%3===0?3:4)));
-                const cards=cats.map(cat=>{const ev=gals.find(g=>albumPerteneceCategoria(g,cat));const img=ev ? urlImagenGaleria(ev.Foto_Cabecera||placeholderImagen,ev) : placeholderImagen;return `<a href="categoria.html?cat=${encodeURIComponent(cat)}" class="${cats.length===1?'col-span-full justify-self-center w-full max-w-[520px] ':''}group bg-brand-base border border-zinc-800 rounded-2xl overflow-hidden hover:border-brand-accent transition-all"><div class="h-52 overflow-hidden"><img src="${img}" onerror="this.onerror=null;this.src='${placeholderImagen}'" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div><div class="p-5"><h2 class="text-xl font-bold text-white group-hover:text-brand-accent">${cat}</h2><p class="text-sm text-gray-400 mt-1">${gals.filter(g=>albumPerteneceCategoria(g,cat)).length} galerías</p></div></a>`;}).join('');
-                root.innerHTML=`<section class="max-w-[95%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[70vh]"><div class="mb-10 border-b border-zinc-800 pb-5"><p class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-3">TUFOTOENFOCO</p><h1 class="text-4xl md:text-5xl font-black text-white">Explora las categorías</h1><p class="text-gray-400 mt-3">Encuentra cada historia por deporte y temática</p></div><div class="grid gap-6 justify-center justify-items-stretch mx-auto w-full" style="grid-template-columns:repeat(${cols},minmax(0,1fr));max-width:1600px">${cards||'<p class="text-gray-400">No hay categorías disponibles.</p>'}</div><style>@media(max-width:767px){#dynamic-page .grid[style*=grid-template-columns]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:768px) and (max-width:1023px){#dynamic-page .grid[style*=grid-template-columns]{grid-template-columns:repeat(2,minmax(0,1fr))!important}}@media(min-width:1024px) and (max-width:1279px){#dynamic-page .grid[style*=grid-template-columns]{grid-template-columns:repeat(3,minmax(0,1fr))!important}}@media(min-width:1280px){#dynamic-page .grid[style*=grid-template-columns]{grid-template-columns:repeat(${cols},minmax(0,1fr))!important}}</style></section>`;return;
+                const cards=cats.map(cat=>{const ev=gals.find(g=>albumPerteneceCategoria(g,cat));const img=ev ? urlImagenGaleria(ev.Foto_Cabecera||placeholderImagen,ev) : placeholderImagen;return `<a href="categoria.html?cat=${encodeURIComponent(cat)}" class="group bg-brand-base border border-zinc-800 rounded-2xl overflow-hidden hover:border-brand-accent transition-all min-w-0"><div class="h-52 overflow-hidden"><img src="${img}" onerror="this.onerror=null;this.src='${placeholderImagen}'" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div><div class="p-5"><h2 class="text-xl font-bold text-white group-hover:text-brand-accent">${cat}</h2><p class="text-sm text-gray-400 mt-1">${gals.filter(g=>albumPerteneceCategoria(g,cat)).length} galerías</p></div></a>`;}).join('');
+                root.innerHTML=`<section class="max-w-[95%] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-16 min-h-[70vh]"><div class="mb-10 border-b border-zinc-800 pb-5"><p class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-3">TUFOTOENFOCO</p><h1 class="text-4xl md:text-5xl font-black text-white">Explora las categorías</h1><p class="text-gray-400 mt-3">Encuentra cada historia por deporte y temática</p></div><div id="dynamic-categories-grid" class="grid gap-6 justify-center justify-items-stretch mx-auto w-full" style="max-width:1600px">${cards||'<p class="text-gray-400">No hay categorías disponibles.</p>'}</div><style>#dynamic-categories-grid{grid-template-columns:repeat(var(--category-columns,4),minmax(0,1fr))}@media(max-width:767px){#dynamic-categories-grid{grid-template-columns:repeat(var(--category-columns,2),minmax(0,1fr))}}</style></section>`;
+                const categoryGrid=document.getElementById('dynamic-categories-grid');
+                const updateCategoryColumns=()=>{
+                    if(!categoryGrid)return;
+                    const capacity=window.innerWidth>=1600?5:(window.innerWidth>=768?4:2);
+                    const count=cats.length;
+                    if(!count){categoryGrid.style.setProperty('--category-columns',capacity);return;}
+                    const rows=Math.ceil(count/capacity);
+                    const columns=Math.min(capacity,Math.ceil(count/rows));
+                    categoryGrid.style.setProperty('--category-columns',columns);
+                };
+                updateCategoryColumns();
+                if(window._categoryGridResizeHandler)window.removeEventListener('resize',window._categoryGridResizeHandler);
+                window._categoryGridResizeHandler=updateCategoryColumns;
+                window.addEventListener('resize',window._categoryGridResizeHandler,{passive:true});
+                return;
             }
             let filtered=mode==='sinbalon'?gals.filter(g=>['sin balón','sin balon'].includes(normalizarCategoria(g.Categoria_Header))):mode==='cultura'?gals.filter(g=>normalizarCategoria(g.Categoria_Header)==='cultura'):mode==='categoria'?gals.filter(g=>albumPerteneceCategoria(g,category)):gals;
             const hero=mode==='sinbalon'?'<div class="mb-10 text-left w-full"><p class="text-brand-accent text-xs font-bold tracking-widest uppercase">Encuentra tu momento</p><h1 class="text-5xl md:text-7xl font-black text-white mt-2">Sin balón</h1><p class="text-xl text-gray-300 mt-4">Porque el juego también sucede lejos del balón</p></div>':mode==='cultura'?'<div class="mb-10 text-left w-full"><p class="text-brand-accent text-xs font-bold tracking-widest uppercase">Encuentra tu momento</p><h1 class="text-5xl md:text-7xl font-black text-white mt-2">Cultura</h1><p class="text-xl text-gray-300 mt-4">Tradiciones, arte y momentos que forman parte de nuestra historia.</p></div>':`<div class="mb-10 border-b border-zinc-800 pb-5"><p class="text-brand-accent text-xs font-bold tracking-widest uppercase mb-3">TUFOTOENFOCO</p><h1 class="text-4xl md:text-5xl font-black text-white">${mode==='categoria'?category:'Todas las galerías'}</h1><p class="text-gray-400 mt-3">Explora los reportajes disponibles</p></div>`;
@@ -1665,11 +1437,12 @@
         }
 
         function actualizarMenusDinamicos(datos) {
+            const categoriasConAlbumVisible = new Set(datos.filter(e => e && e.Visible !== false && String(e.Visible).toUpperCase() !== 'FALSE').map(e => categoriaEfectiva(e)).filter(Boolean));
             const claveMenuCategoria = valor => String(valor || '').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
             const categoriasPrincipales = [...new Set([...(window.categoriasOrdenadas || []), ...(window.categoriasDisponibles || [])].map(v => String(v || '').trim()).filter(Boolean))]
                 .filter(cat => !['sin balon', 'cultura', 'mas deportes', 'general'].includes(claveMenuCategoria(cat)))
-                .filter(cat => gals.some(e => claveMenuCategoria(e.Categoria_Header) === claveMenuCategoria(cat)));
-            const usadasEnMasDeportes = [...new Set(datos.filter(e => checkIsTrue(e.Es_Mas_Deportes)).map(e => String(e.Categoria_Mas_Deportes || '').trim()).filter(Boolean))];
+                .filter(cat => datos.some(e => claveMenuCategoria(e.Categoria_Header) === claveMenuCategoria(cat)));
+            const usadasEnMasDeportes = [...new Set(datos.filter(e => checkIsTrue(e.Es_Mas_Deportes) && e.Categoria_Mas_Deportes && categoriasConAlbumVisible.has(String(e.Categoria_Mas_Deportes).trim())).map(e => String(e.Categoria_Mas_Deportes || '').trim()).filter(Boolean))];
             const ordenM = window.categoriasMasDeportesOrdenadas || [];
             const masDeportes = [...ordenM.filter(item => usadasEnMasDeportes.includes(item)), ...usadasEnMasDeportes.filter(item => !ordenM.includes(item))];
             const renderLinks = (items, desktopId, mobileId, emptyMsg) => {
