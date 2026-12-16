@@ -937,8 +937,8 @@
         function actualizarFotoModal() {
             const img=document.getElementById('modal-gal-img-principal'), url=arrayFotosActuales[indexFotoActual];
             if(!url){img.src=svgCamara;return;}
-            if(String(url).startsWith('youtube:')){const vid=url.slice(8);img.src=urlMiniaturaYouTube(vid);img.style.opacity='1';img.style.cursor='pointer';let frame=document.getElementById('modal-gal-video-frame');if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.className='absolute inset-0 w-full h-full z-20';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';frame.allowFullscreen=true;img.parentElement.appendChild(frame);}frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';img.style.visibility='hidden';return;}
-            document.getElementById('modal-gal-video-frame')?.remove();img.style.visibility='visible';img.onclick=null;img.style.opacity='.35';
+            if(String(url).startsWith('youtube:')){const vid=url.slice(8);img.src=urlMiniaturaYouTube(vid);img.style.opacity='1';img.style.cursor='pointer';let frame=document.getElementById('modal-gal-video-frame');if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.className='absolute inset-0 w-full h-full z-20 border-0';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;img.parentElement.appendChild(frame);}frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';img.style.visibility='hidden';document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');return;}
+            document.getElementById('modal-gal-video-frame')?.remove();img.style.visibility='visible';img.onclick=null;img.style.opacity='.35';const free=checkIsTrue(eventoModalActual?.Descarga_Gratis ?? eventoModalActual?.Descarga ?? eventoModalActual?.['Descarga gratis']);document.getElementById('modal-btn-descargar')?.classList.toggle('is-visible',free);document.getElementById('modal-btn-descargar-mobile')?.classList.toggle('is-visible',free);
             const preload=new Image();preload.decoding='async';
             const displayUrl=urlImagenGaleria(url,eventoModalActual);
             preload.onload=()=>{img.src=displayUrl;img.style.opacity='1';};
@@ -958,7 +958,7 @@
         function dibujarMiniaturasModal(){
             document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`
                 <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb w-24 h-24 lg:w-full lg:h-32 rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
-                <img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-2xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');
+                <img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="absolute inset-0 block w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-2xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');
         }
         function extensionDesdeMime(mime, urlOriginal) {
             const tipos = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/tiff': 'tif', 'image/gif': 'gif', 'image/heif': 'heif' };
@@ -1476,14 +1476,14 @@
             const categoriasTarjeta = categoriasParaTarjeta(evento);
             const cColor = "bg-black/80 text-white", bColor = "border-zinc-800";
             
-            const fot = urlImagenGaleria(evento.Foto_Cabecera || placeholderImagen, evento);
+            const videosTarjeta = obtenerVideosYouTube(evento); const fot = videosTarjeta.length ? urlMiniaturaYouTube(videosTarjeta[0]) : urlImagenGaleria(evento.Foto_Cabecera || placeholderImagen, evento);
             const fec = `${evento.Fecha || ''} ${(evento.Fecha && evento.Lugar) ? '•' : ''} ${evento.Lugar || ''}`.trim();
 
             return `
                 <article onclick="abrirModalGaleria(${evento._id})" class="bg-brand-base rounded-2xl overflow-hidden transition-all duration-300 transform hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(241,233,51,0.15)] w-[280px] flex-shrink-0 snap-start select-none flex flex-col min-h-[420px] cursor-pointer relative z-10 ${bColor} hover:border-brand-accent">
                     <div class="tarjeta-interior h-full flex flex-col">
                         <div class="relative h-64 overflow-hidden flex-shrink-0 group">
-                            <img src="${fot}" onerror="this.onerror=null;this.src='${placeholderImagen}'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" draggable="false">
+                            <img src="${fot}" onerror="this.onerror=null;this.src='${placeholderImagen}'" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out" draggable="false">${videosTarjeta.length?'<span class="absolute inset-0 flex items-center justify-center pointer-events-none"><span class="flex items-center justify-center w-14 h-14 rounded-full bg-black/70 border border-white/70 text-white text-2xl">▶</span></span>':''}
                             <div class="absolute top-3 left-3 flex flex-wrap gap-2">
                                 ${categoriasTarjeta.map(categoria => `<a href="categoria.html?cat=${encodeURIComponent(categoria)}" onclick="event.stopPropagation()" class="${cColor} border border-zinc-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow-sm hover:border-brand-accent">${categoria}</a>`).join('')}
                             </div>
