@@ -883,11 +883,13 @@
             }
         }
         function obtenerVideosYouTube(ev) {
-            const raw=Array.isArray(ev.Videos)?ev.Videos:String(ev.Videos||'').trim().split(/[\s,;]+/).filter(Boolean);
-            const ids=raw.map(value=>{
-                const url=String(value||'').trim();
-                const match=url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
-                return match?match[1]:null;
+            const value = ev && ev.Videos;
+            const raw = Array.isArray(value) ? value : String(value || '').trim().split(/[\s,;\n]+/).filter(Boolean);
+            const ids = raw.map(item => {
+                const text = String(item || '').trim();
+                if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+                const match = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+                return match ? match[1] : null;
             }).filter(Boolean);
             return [...new Set(ids)];
         }
@@ -904,7 +906,7 @@
             if(albumLink) albumLink.href='album.html?id='+codificarIdAlbum(ev.ID_Evento||ev.ID_evento||ev.ID||'');
             const videosEvento=obtenerVideosYouTube(ev);
             const videoLink=document.getElementById('modal-btn-ver-video');
-            if(videoLink){videoLink.style.display=videosEvento.length?'inline-flex':'none';videoLink.classList.toggle('hidden',!videosEvento.length);videoLink.textContent=videosEvento.length>1?'Ver vídeos':'Ver vídeo';}
+            if(videoLink){videoLink.style.display=videosEvento.length?'inline-flex':'none';videoLink.classList.toggle('hidden',!videosEvento.length);videoLink.textContent='Ver vídeo';videoLink.setAttribute('aria-label',videosEvento.length>1?'Ver vídeos de esta galería':'Ver vídeo de esta galería');}
 
             document.getElementById('modal-gal-titulo').textContent=ev.Titulo||'';
             document.getElementById('modal-gal-desc').textContent=ev.Descripcion_Larga||ev.Descripcion_Corta||'';
@@ -943,8 +945,18 @@
         function actualizarFotoModal() {
             const img=document.getElementById('modal-gal-img-principal'), url=arrayFotosActuales[indexFotoActual];
             if(!url){img.src=svgCamara;return;}
-            if(String(url).startsWith('youtube:')){const vid=url.slice(8);img.src=urlMiniaturaYouTube(vid);img.style.opacity='1';img.style.cursor='pointer';let frame=document.getElementById('modal-gal-video-frame');if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.className='absolute inset-0 block w-full h-full max-w-full max-h-full z-20 border-0';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;img.parentElement.appendChild(frame);}frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';img.style.visibility='hidden';document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');return;}
-            document.getElementById('modal-gal-video-frame')?.remove();img.style.visibility='visible';img.onclick=null;img.style.opacity='.35';const free=checkIsTrue(eventoModalActual?.Descarga_Gratis ?? eventoModalActual?.Descarga ?? eventoModalActual?.['Descarga gratis']);document.getElementById('modal-btn-descargar')?.classList.toggle('is-visible',free);document.getElementById('modal-btn-descargar-mobile')?.classList.toggle('is-visible',free);
+            if(String(url).startsWith('youtube:')){
+                const vid=url.slice(8),stage=document.getElementById('modal-gal-media-stage');
+                let frame=document.getElementById('modal-gal-video-frame');
+                if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.title='Reproductor de YouTube';frame.className='absolute inset-0 block w-full h-full min-w-0 min-h-0 z-40 border-0 bg-black';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';stage.appendChild(frame);}
+                frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1&playsinline=1&rel=0';
+                img.style.display='none';
+                document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');
+                document.querySelectorAll('.gal-thumb').forEach((el,i)=>{el.classList.toggle('border-brand-accent',i===indexFotoActual);el.classList.toggle('opacity-100',i===indexFotoActual);el.classList.toggle('border-transparent',i!==indexFotoActual);el.classList.toggle('opacity-50',i!==indexFotoActual);});
+                const active=document.querySelectorAll('.gal-thumb')[indexFotoActual];if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
+                return;
+            }
+            document.getElementById('modal-gal-video-frame')?.remove();img.style.display='block';img.style.visibility='visible';img.onclick=null;img.style.opacity='.35';const free=checkIsTrue(eventoModalActual?.Descarga_Gratis ?? eventoModalActual?.Descarga ?? eventoModalActual?.['Descarga gratis']);document.getElementById('modal-btn-descargar')?.classList.toggle('is-visible',free);document.getElementById('modal-btn-descargar-mobile')?.classList.toggle('is-visible',free);
             const preload=new Image();preload.decoding='async';
             const displayUrl=urlImagenGaleria(url,eventoModalActual);
             preload.onload=()=>{img.src=displayUrl;img.style.opacity='1';};
@@ -960,12 +972,19 @@
             if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
         }
         function cambiarFotoModal(d){if(!arrayFotosActuales.length)return;indexFotoActual=(indexFotoActual+d+arrayFotosActuales.length)%arrayFotosActuales.length;actualizarFotoModal();}
-        document.getElementById('modal-btn-ver-video')?.addEventListener('click',()=>{if(arrayFotosActuales.some(url=>String(url).startsWith('youtube:'))){indexFotoActual=0;actualizarFotoModal();}});
+        document.getElementById('modal-btn-ver-video')?.addEventListener('click',()=>{
+            let firstVideo=arrayFotosActuales.findIndex(url=>String(url||'').startsWith('youtube:'));
+            if(firstVideo<0){
+                const videos=obtenerVideosYouTube(eventoModalActual||{});
+                if(videos.length){arrayFotosActuales=[...videos.map(id=>'youtube:'+id),...arrayFotosActuales];firstVideo=0;dibujarMiniaturasModal();}
+            }
+            if(firstVideo>=0){indexFotoActual=firstVideo;actualizarFotoModal();}
+        });
         window.irAFotoModal=i=>{if(i>=0&&i<arrayFotosActuales.length){indexFotoActual=i;actualizarFotoModal();}};
         function dibujarMiniaturasModal(){
             document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`
-                <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb w-24 h-24 lg:w-full lg:h-32 rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
-                <img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="absolute inset-0 block w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-2xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');
+                <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb relative block w-24 aspect-square lg:w-full lg:aspect-square rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
+                <img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="absolute inset-0 block w-full h-full object-cover object-center" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-2xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');
         }
         function extensionDesdeMime(mime, urlOriginal) {
             const tipos = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/tiff': 'tif', 'image/gif': 'gif', 'image/heif': 'heif' };
