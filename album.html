@@ -1485,7 +1485,7 @@
               </div>
               <div id="album-mobile-photo-stage" class="relative flex min-h-0 flex-1 w-full items-center justify-center gap-2 md:gap-2 touch-pan-y">
                 <button type="button" id="album-overlay-prev" aria-label="Fotografía anterior" class="hidden md:flex absolute top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/70 text-white w-12 h-12 text-3xl hover:bg-brand-accent hover:text-black">‹</button>
-                <div class="min-w-0 min-h-0 flex-1 w-full h-full flex items-center justify-center">
+                <div id="album-mobile-photo-media" class="relative min-w-0 min-h-0 flex-1 w-full h-full flex items-center justify-center">
                   <img id="album-mobile-photo-image" src="" alt="Fotografía ampliada" class="max-h-full max-w-full object-contain select-none" draggable="false">
                 </div>
                 <button type="button" id="album-overlay-next" aria-label="Fotografía siguiente" class="hidden md:flex absolute top-1/2 z-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/70 text-white w-12 h-12 text-3xl hover:bg-brand-accent hover:text-black">›</button>
@@ -1497,10 +1497,36 @@
             </div>`;
             document.body.appendChild(mobilePhotoOverlay);
             const mobilePhotoImage=document.getElementById('album-mobile-photo-image');
+            const mobilePhotoMedia=document.getElementById('album-mobile-photo-media');
+            let mobileVideoFrame=null;
+            let mobileOverlayScrollY=0;
+            const updateMobileOverlayMedia=()=>{
+                const current=all[selected];
+                const isVideo=String(current||'').startsWith('youtube:');
+                if(isVideo){
+                    mobilePhotoImage.classList.add('hidden');
+                    if(!mobileVideoFrame){
+                        mobileVideoFrame=document.createElement('iframe');
+                        mobileVideoFrame.className='absolute inset-0 w-full h-full border-0';
+                        mobileVideoFrame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                        mobileVideoFrame.allowFullscreen=true;
+                        mobileVideoFrame.title='Reproductor de vídeo';
+                        mobilePhotoMedia.appendChild(mobileVideoFrame);
+                    }
+                    mobileVideoFrame.src='https://www.youtube-nocookie.com/embed/'+current.slice(8)+'?rel=0';
+                }else{
+                    if(mobileVideoFrame){mobileVideoFrame.src='about:blank';mobileVideoFrame.remove();mobileVideoFrame=null;}
+                    mobilePhotoImage.classList.remove('hidden');
+                    mobilePhotoImage.src=urlImagenGaleria(current,ev);
+                    requestAnimationFrame(positionOverlayArrows);
+                }
+                const download=document.getElementById('album-mobile-photo-download');
+                if(download)download.classList.toggle('hidden',isVideo);
+            };
             let mobileOverlayScrollY=0;
             const openMobilePhoto=()=>{
                 mobileOverlayScrollY=window.scrollY;
-                mobilePhotoImage.src=urlImagenGaleria(all[selected],ev);
+                updateMobileOverlayMedia();
                 mobilePhotoOverlay.classList.remove('hidden');
                 mobilePhotoOverlay.classList.add('flex');
             };
@@ -1514,7 +1540,7 @@
             mobilePhotoOverlay.addEventListener('click',e=>{
                 if(mobilePhotoOverlay.classList.contains('hidden'))return;
                 // La foto y los controles interactivos no deben cerrar el visor.
-                if(e.target.closest('#album-mobile-photo-image, #album-mobile-photo-close, #album-overlay-prev, #album-overlay-next, #album-mobile-photo-download, a'))return;
+                if(e.target.closest('#album-mobile-photo-media, #album-mobile-photo-close, #album-overlay-prev, #album-overlay-next, #album-mobile-photo-download, a'))return;
                 closeMobilePhoto();
             });
             document.addEventListener('keydown',e=>{
@@ -1554,7 +1580,7 @@
             };
             document.getElementById('album-mobile-photo-download')?.addEventListener('click',downloadSelected);
             const updateDetails=()=>{document.getElementById('album-photo-details').innerHTML=photoInfoHtml();document.getElementById('album-photo-details').classList.remove('hidden');};
-            const updateMain=()=>{const current=all[selected],media=document.getElementById('album-main-media'),isVideo=String(current).startsWith('youtube:');if(isVideo){const vid=current.slice(8);const frame=document.createElement('iframe');frame.id='album-main-video';frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0';frame.title='Vídeo de '+safe(ev.Titulo||'la galería');frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.className='absolute inset-0 block w-full h-full border-0';media.replaceChildren(frame);}else{if(document.getElementById('album-main-video'))media.replaceChildren(main);if(!mobilePhotoOverlay.classList.contains('hidden')){mobilePhotoImage.src=urlImagenGaleria(current,ev);requestAnimationFrame(positionOverlayArrows);}main.style.opacity='0.25';main.className='w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500';const url=urlImagenGaleria(current,ev);const preload=new Image();preload.onload=()=>{main.src=url;main.style.opacity='1';};preload.onerror=()=>{main.src=placeholderImagen;main.style.opacity='1';};preload.src=url;}const mobileDownload=document.getElementById('album-mobile-photo-download');if(mobileDownload)mobileDownload.classList.toggle('hidden',isVideo);document.getElementById('album-photo-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('album-photo-prev').classList.toggle('hidden',selected===0);document.getElementById('album-photo-next').classList.toggle('hidden',selected===all.length-1);document.getElementById('album-overlay-prev').classList.toggle('opacity-30',selected===0);document.getElementById('album-overlay-prev').disabled=selected===0;document.getElementById('album-overlay-next').classList.toggle('opacity-30',selected===all.length-1);document.getElementById('album-overlay-next').disabled=selected===all.length-1;if(!details.classList.contains('hidden'))updateDetails();};
+            const updateMain=()=>{const current=all[selected],media=document.getElementById('album-main-media'),isVideo=String(current).startsWith('youtube:');if(isVideo){const vid=current.slice(8);const frame=document.createElement('iframe');frame.id='album-main-video';frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0';frame.title='Vídeo de '+safe(ev.Titulo||'la galería');frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.className='absolute inset-0 block w-full h-full border-0';frame.style.aspectRatio='16 / 9';media.replaceChildren(frame);}else{if(document.getElementById('album-main-video'))media.replaceChildren(main);if(!mobilePhotoOverlay.classList.contains('hidden'))updateMobileOverlayMedia();main.style.opacity='0.25';main.className='w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500';const url=urlImagenGaleria(current,ev);const preload=new Image();preload.onload=()=>{main.src=url;main.style.opacity='1';};preload.onerror=()=>{main.src=placeholderImagen;main.style.opacity='1';};preload.src=url;}const mobileDownload=document.getElementById('album-mobile-photo-download');if(mobileDownload)mobileDownload.classList.toggle('hidden',isVideo);document.getElementById('album-photo-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('album-photo-prev').classList.toggle('hidden',selected===0);document.getElementById('album-photo-next').classList.toggle('hidden',selected===all.length-1);document.getElementById('album-overlay-prev').classList.toggle('opacity-30',selected===0);document.getElementById('album-overlay-prev').disabled=selected===0;document.getElementById('album-overlay-next').classList.toggle('opacity-30',selected===all.length-1);document.getElementById('album-overlay-next').disabled=selected===all.length-1;if(!details.classList.contains('hidden'))updateDetails();};
             const draw=()=>{const start=page*perPage,end=Math.min(start+perPage,all.length),holder=document.getElementById('album-thumbs');
                 document.getElementById('album-counter').textContent=`${end} de ${fotosTotal} fotografías`;
                 if(Number(holder.dataset.page)!==page){holder.dataset.page=String(page);holder.innerHTML=all.slice(start,end).map((url,i)=>`<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 border-transparent bg-zinc-800 transition-all relative" data-photo="${start+i}" aria-label="Ver fotografía ${start+i+1}"><img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="absolute inset-0 block w-full h-full object-cover" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');}
