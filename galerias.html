@@ -460,6 +460,7 @@
     <div id="footer-placeholder"></div>
 
     <style>
+        #modal-gal-media-stage iframe { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; }
         .tfe-buy-top { display: none !important; }
         .tfe-bottom-action { display: none !important; }
         .tfe-bottom-action.is-visible { display: inline-flex !important; }
@@ -481,7 +482,7 @@
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <a id="modal-btn-comprar-top" href="#" target="_blank" rel="noopener noreferrer" class="tfe-buy-top items-center justify-center px-4 py-2 bg-brand-accent hover:bg-white text-black text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Tu recuerdo sin logo · descárgalo aquí</a>
                     <a id="modal-btn-ver-album" href="album.html" class="inline-flex w-fit items-center justify-center px-4 py-2 border border-zinc-600 hover:border-brand-accent hover:text-brand-accent text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Ver álbum</a>
-                    <a id="modal-btn-ver-video" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex w-fit items-center justify-center px-4 py-2 border border-brand-accent text-brand-accent text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Ver vídeo</a>
+                    <button id="modal-btn-ver-video" type="button" class="hidden inline-flex w-fit items-center justify-center px-4 py-2 border border-brand-accent text-brand-accent text-xs font-bold uppercase tracking-widest rounded-md transition-colors hover:bg-brand-accent hover:text-black">Ver vídeos</button>
                     <a id="modal-btn-comprar-mobile" href="#" target="_blank" rel="noopener noreferrer" aria-label="Comprar recuerdo sin logo" title="Comprar recuerdo sin logo" class="tfe-mobile-action items-center justify-center w-12 h-[34px] bg-brand-accent text-black rounded-md shadow transition-transform active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </a>
@@ -494,7 +495,7 @@
                 <p id="modal-gal-resultados" class="hidden text-brand-accent text-sm md:text-base mt-2"></p>
             </div>
             <div class="flex flex-col lg:flex-row flex-grow min-h-0 bg-brand-base relative">
-                <div class="flex-grow relative flex items-center justify-center bg-brand-base overflow-hidden group">
+                <div id="modal-gal-media-stage" class="flex-grow min-h-0 min-w-0 relative flex items-center justify-center bg-black overflow-hidden group">
                     <img id="modal-gal-img-principal" src="" class="w-full h-full object-contain relative z-10 select-none transition-opacity duration-300">
                     <button id="modal-gal-prev" class="absolute left-4 z-50 bg-black/60 border-2 border-brand-accent text-brand-accent p-2 md:p-3 rounded-full hover:bg-brand-accent hover:text-black transition-all focus:outline-none opacity-0 group-hover:opacity-100 hidden md:block">
                         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.75 19.5L8.25 12l7.5-7.5"></path></svg>
@@ -882,8 +883,13 @@
             }
         }
         function obtenerVideosYouTube(ev) {
-            const raw=Array.isArray(ev.Videos)?ev.Videos:String(ev.Videos||'').trim().split(/\s+/).filter(Boolean);
-            return raw.map(url=>{const m=String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/i);return m?m[1]:null;}).filter(Boolean);
+            const raw=Array.isArray(ev.Videos)?ev.Videos:String(ev.Videos||'').trim().split(/[\s,;]+/).filter(Boolean);
+            const ids=raw.map(value=>{
+                const url=String(value||'').trim();
+                const match=url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+                return match?match[1]:null;
+            }).filter(Boolean);
+            return [...new Set(ids)];
         }
         function urlMiniaturaYouTube(id){return 'https://img.youtube.com/vi/'+id+'/hqdefault.jpg';}
         function obtenerNumerosDestacados(ev) {
@@ -898,7 +904,7 @@
             if(albumLink) albumLink.href='album.html?id='+codificarIdAlbum(ev.ID_Evento||ev.ID_evento||ev.ID||'');
             const videosEvento=obtenerVideosYouTube(ev);
             const videoLink=document.getElementById('modal-btn-ver-video');
-            if(videoLink){videoLink.classList.toggle('hidden',!videosEvento.length);if(videosEvento.length)videoLink.href='https://www.youtube.com/watch?v='+videosEvento[0];}
+            if(videoLink){videoLink.style.display=videosEvento.length?'inline-flex':'none';videoLink.classList.toggle('hidden',!videosEvento.length);videoLink.textContent=videosEvento.length>1?'Ver vídeos':'Ver vídeo';}
 
             document.getElementById('modal-gal-titulo').textContent=ev.Titulo||'';
             document.getElementById('modal-gal-desc').textContent=ev.Descripcion_Larga||ev.Descripcion_Corta||'';
@@ -937,7 +943,7 @@
         function actualizarFotoModal() {
             const img=document.getElementById('modal-gal-img-principal'), url=arrayFotosActuales[indexFotoActual];
             if(!url){img.src=svgCamara;return;}
-            if(String(url).startsWith('youtube:')){const vid=url.slice(8);img.src=urlMiniaturaYouTube(vid);img.style.opacity='1';img.style.cursor='pointer';let frame=document.getElementById('modal-gal-video-frame');if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.className='absolute inset-0 w-full h-full z-20 border-0';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;img.parentElement.appendChild(frame);}frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';img.style.visibility='hidden';document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');return;}
+            if(String(url).startsWith('youtube:')){const vid=url.slice(8);img.src=urlMiniaturaYouTube(vid);img.style.opacity='1';img.style.cursor='pointer';let frame=document.getElementById('modal-gal-video-frame');if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.className='absolute inset-0 block w-full h-full max-w-full max-h-full z-20 border-0';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;img.parentElement.appendChild(frame);}frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=1';img.style.visibility='hidden';document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');return;}
             document.getElementById('modal-gal-video-frame')?.remove();img.style.visibility='visible';img.onclick=null;img.style.opacity='.35';const free=checkIsTrue(eventoModalActual?.Descarga_Gratis ?? eventoModalActual?.Descarga ?? eventoModalActual?.['Descarga gratis']);document.getElementById('modal-btn-descargar')?.classList.toggle('is-visible',free);document.getElementById('modal-btn-descargar-mobile')?.classList.toggle('is-visible',free);
             const preload=new Image();preload.decoding='async';
             const displayUrl=urlImagenGaleria(url,eventoModalActual);
@@ -954,6 +960,7 @@
             if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
         }
         function cambiarFotoModal(d){if(!arrayFotosActuales.length)return;indexFotoActual=(indexFotoActual+d+arrayFotosActuales.length)%arrayFotosActuales.length;actualizarFotoModal();}
+        document.getElementById('modal-btn-ver-video')?.addEventListener('click',()=>{if(arrayFotosActuales.some(url=>String(url).startsWith('youtube:'))){indexFotoActual=0;actualizarFotoModal();}});
         window.irAFotoModal=i=>{if(i>=0&&i<arrayFotosActuales.length){indexFotoActual=i;actualizarFotoModal();}};
         function dibujarMiniaturasModal(){
             document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`

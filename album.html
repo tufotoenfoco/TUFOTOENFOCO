@@ -508,6 +508,7 @@
     <div id="footer-placeholder"></div>
 
     <style>
+        #modal-gal-media-stage iframe { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; }
         .tfe-buy-top { display: none !important; }
         .tfe-bottom-action { display: none !important; }
         .tfe-bottom-action.is-visible { display: inline-flex !important; }
@@ -529,7 +530,7 @@
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <a id="modal-btn-comprar-top" href="#" target="_blank" rel="noopener noreferrer" class="tfe-buy-top items-center justify-center px-4 py-2 bg-brand-accent hover:bg-white text-black text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Tu recuerdo sin logo · descárgalo aquí</a>
                     <a id="modal-btn-ver-album" href="album.html" class="inline-flex w-fit items-center justify-center px-4 py-2 border border-zinc-600 hover:border-brand-accent hover:text-brand-accent text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Ver álbum</a>
-                    <a id="modal-btn-ver-video" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex w-fit items-center justify-center px-4 py-2 border border-brand-accent text-brand-accent text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Ver vídeo</a>
+                    <button id="modal-btn-ver-video" type="button" class="hidden inline-flex w-fit items-center justify-center px-4 py-2 border border-brand-accent text-brand-accent text-xs font-bold uppercase tracking-widest rounded-md transition-colors hover:bg-brand-accent hover:text-black">Ver vídeos</button>
                     <a id="modal-btn-comprar-mobile" href="#" target="_blank" rel="noopener noreferrer" aria-label="Comprar recuerdo sin logo" title="Comprar recuerdo sin logo" class="tfe-mobile-action items-center justify-center w-12 h-[34px] bg-brand-accent text-black rounded-md shadow transition-transform active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </a>
@@ -542,7 +543,7 @@
                 <p id="modal-gal-resultados" class="hidden text-brand-accent text-sm md:text-base mt-2"></p>
             </div>
             <div class="flex flex-col lg:flex-row flex-grow min-h-0 bg-brand-base relative">
-                <div class="flex-grow relative flex items-center justify-center bg-brand-base overflow-hidden group">
+                <div id="modal-gal-media-stage" class="flex-grow min-h-0 min-w-0 relative flex items-center justify-center bg-black overflow-hidden group">
                     <img id="modal-gal-img-principal" src="" class="w-full h-full object-contain relative z-10 select-none transition-opacity duration-300">
                     <button id="modal-gal-prev" class="absolute left-4 z-50 bg-black/60 border-2 border-brand-accent text-brand-accent p-2 md:p-3 rounded-full hover:bg-brand-accent hover:text-black transition-all focus:outline-none opacity-0 group-hover:opacity-100 hidden md:block">
                         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.75 19.5L8.25 12l7.5-7.5"></path></svg>
@@ -890,8 +891,13 @@
             }
         }
         function obtenerVideosYouTube(ev) {
-            const raw=Array.isArray(ev.Videos)?ev.Videos:String(ev.Videos||'').trim().split(/\s+/).filter(Boolean);
-            return raw.map(url=>{const m=String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/i);return m?m[1]:null;}).filter(Boolean);
+            const raw=Array.isArray(ev.Videos)?ev.Videos:String(ev.Videos||'').trim().split(/[\s,;]+/).filter(Boolean);
+            const ids=raw.map(value=>{
+                const url=String(value||'').trim();
+                const match=url.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+                return match?match[1]:null;
+            }).filter(Boolean);
+            return [...new Set(ids)];
         }
         function urlMiniaturaYouTube(id){return 'https://img.youtube.com/vi/'+id+'/hqdefault.jpg';}
         function obtenerNumerosDestacados(ev) {
@@ -906,7 +912,7 @@
             if(albumLink) albumLink.href='album.html?id='+codificarIdAlbum(ev.ID_Evento||ev.ID_evento||ev.ID||'');
             const videosEvento=obtenerVideosYouTube(ev);
             const videoLink=document.getElementById('modal-btn-ver-video');
-            if(videoLink){videoLink.classList.toggle('hidden',!videosEvento.length);if(videosEvento.length)videoLink.href='https://www.youtube.com/watch?v='+videosEvento[0];}
+            if(videoLink){videoLink.style.display=videosEvento.length?'inline-flex':'none';videoLink.classList.toggle('hidden',!videosEvento.length);videoLink.textContent=videosEvento.length>1?'Ver vídeos':'Ver vídeo';}
 
             document.getElementById('modal-gal-titulo').textContent=ev.Titulo||'';
             document.getElementById('modal-gal-desc').textContent=ev.Descripcion_Larga||ev.Descripcion_Corta||'';
@@ -962,6 +968,7 @@
             if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
         }
         function cambiarFotoModal(d){if(!arrayFotosActuales.length)return;indexFotoActual=(indexFotoActual+d+arrayFotosActuales.length)%arrayFotosActuales.length;actualizarFotoModal();}
+        document.getElementById('modal-btn-ver-video')?.addEventListener('click',()=>{if(arrayFotosActuales.some(url=>String(url).startsWith('youtube:'))){indexFotoActual=0;actualizarFotoModal();}});
         window.irAFotoModal=i=>{if(i>=0&&i<arrayFotosActuales.length){indexFotoActual=i;actualizarFotoModal();}};
         function dibujarMiniaturasModal(){
             document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`
@@ -1425,20 +1432,20 @@
             const same=gals.filter(g=>normalizarCategoria(categoriaEfectiva(g))===normalizarCategoria(cat));
             const idx=same.findIndex(g=>String(g.ID_Evento)===id);
             const next=same[idx+1];
-            let page=0,selected=0,playTimer=null,isPlaying=false,playerOpen=false;
+            let page=0,selected=0,playTimer=null,isPlaying=false,playerOpen=false,videosOnly=false;
             const perPage=16;
             const safe=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
             const linkCompra=String(ev.Link_Compra||'').trim();
             const free=checkIsTrue(ev.Descarga_Gratis ?? ev.Descarga ?? ev['Descarga gratis']);
             const descripcion=String(ev.Descripcion_Larga||'').trim();
             const resultados=String(ev.Resultados||'').trim();
-            const fotosTotal=all.length;
+            const fotosTotal=photosAlbum.length;
             const nombreFoto=(url,n)=>{try{const p=new URL(url,location.href).pathname.split('/').pop();return decodeURIComponent(p||`${id}_${n+1}`);}catch(e){return `${id}_${n+1}`;}};
             const metadata=()=>`<div class="album-meta-card rounded-xl border border-zinc-700 bg-zinc-900/95 p-5 shadow-[0_0_18px_rgba(241,233,51,0.10)] backdrop-blur"><p class="text-brand-accent text-[11px] uppercase tracking-[.2em] font-bold mb-3">Información de la fotografía</p><p id="album-photo-name" class="text-white font-bold break-all">${safe(nombreFoto(all[0],0))}</p><p class="text-white mt-2 font-semibold">${safe(ev.Titulo||'')}</p><div class="mt-3 space-y-2 text-sm text-gray-300"><p><span class="text-brand-accent">Fecha</span> · ${safe(ev.Fecha||'—')}</p><p><span class="text-brand-accent">Lugar</span> · ${safe(ev.Lugar||'—')}</p></div><div class="flex flex-col gap-2 mt-4">${free?'<button id="album-free-download" type="button" class="w-full px-4 py-3 border border-zinc-600 text-white rounded-lg text-xs font-bold uppercase tracking-wider hover:border-brand-accent hover:text-brand-accent">Descargar gratis con marca de agua</button>':''}${/^https?:\/\//i.test(linkCompra)?`<a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="tfe-buy-link block text-center px-4 py-3 bg-brand-accent text-black rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-white">Tu recuerdo sin logotipo</a>`:''}</div></div>`;
             root.innerHTML=`<section class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8 py-10 min-h-screen">
               <nav class="text-sm mb-5"><a href="galerias.html?tipo=categorias" class="text-brand-accent hover:text-white">Categorías</a><span class="mx-2 text-gray-500">/</span><a href="${categoryHref}" class="text-brand-accent hover:text-white">${safe(cat)}</a></nav>
               <h1 class="text-3xl md:text-5xl font-black text-white">${safe(ev.Titulo||'')}</h1>
-              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-brand-accent"><span>${safe(ev.Fecha||'')}</span><span class="text-zinc-600">|</span><span>${safe(ev.Lugar||'')}</span><span class="text-zinc-600">|</span><span>${fotosTotal} fotografías</span>${videosAlbum.length?`<span class="text-zinc-600">|</span><span>${videosAlbum.length} vídeos</span>`:'' }</div>
+              <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold text-brand-accent"><span>${safe(ev.Fecha||'')}</span><span class="text-zinc-600">|</span><span>${safe(ev.Lugar||'')}</span><span class="text-zinc-600">|</span><span>${photosAlbum.length} fotografías</span>${videosAlbum.length?`<span class="text-zinc-600">|</span><span>${videosAlbum.length} vídeos</span>`:'' }</div>
               ${descripcion?`<p class="text-white text-base md:text-lg leading-relaxed mt-5 max-w-5xl whitespace-pre-line">${safe(descripcion)}</p>`:''}
               ${resultados?`<p class="text-brand-accent text-sm md:text-base leading-relaxed mt-2 max-w-5xl whitespace-pre-line">${safe(resultados)}</p>`:''}
               ${/^https?:\/\//i.test(linkCompra)?`<div class="mt-7 border-y border-zinc-800 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><p class="text-gray-300 text-sm md:text-base">Tu apoyo me permite seguir capturando momentos y creando recuerdos. ¡Gracias!</p><a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 bg-brand-accent text-black font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white transition-colors">Tu recuerdo sin logotipo · descárgalo aquí</a></div>`:''}
@@ -1455,7 +1462,7 @@
                 <aside class="space-y-4"><div id="album-photo-details" class="hidden">${metadata()}</div></aside>
               </div>
               <div id="album-thumbs" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mt-5"></div>
-              <div class="flex justify-start mt-3"><p id="album-counter" class="text-sm text-brand-accent font-semibold">${Math.min(perPage,all.length)} de ${fotosTotal} fotografías</p></div>
+              <div class="flex justify-start mt-3"><p id="album-counter" class="text-sm text-brand-accent font-semibold">${Math.min(perPage,all.length)} de ${fotosTotal} fotografías y ${videosAlbum.length} vídeos</p></div>
               <div class="flex flex-wrap items-center justify-center gap-3 mt-7">
                 <button id="album-prev" type="button" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent disabled:opacity-30 disabled:cursor-not-allowed">Atrás</button>
                 <a href="${categoryHref}" class="px-5 py-3 rounded-md border border-zinc-700 text-white hover:border-brand-accent">Volver a la categoría</a>
@@ -1507,7 +1514,7 @@
                     mobilePhotoImage.classList.add('hidden');
                     if(!mobileVideoFrame){
                         mobileVideoFrame=document.createElement('iframe');
-                        mobileVideoFrame.className='absolute inset-0 w-full h-full border-0';
+                        mobileVideoFrame.className='absolute inset-0 block w-full h-full border-0';
                         mobileVideoFrame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
                         mobileVideoFrame.allowFullscreen=true;
                         mobileVideoFrame.title='Reproductor de vídeo';
@@ -1523,7 +1530,6 @@
                 const download=document.getElementById('album-mobile-photo-download');
                 if(download)download.classList.toggle('hidden',isVideo);
             };
-            let mobileOverlayScrollY=0;
             const openMobilePhoto=()=>{
                 mobileOverlayScrollY=window.scrollY;
                 updateMobileOverlayMedia();
@@ -1580,21 +1586,22 @@
             };
             document.getElementById('album-mobile-photo-download')?.addEventListener('click',downloadSelected);
             const updateDetails=()=>{document.getElementById('album-photo-details').innerHTML=photoInfoHtml();document.getElementById('album-photo-details').classList.remove('hidden');};
-            const updateMain=()=>{const current=all[selected],media=document.getElementById('album-main-media'),isVideo=String(current).startsWith('youtube:');if(isVideo){const vid=current.slice(8);const frame=document.createElement('iframe');frame.id='album-main-video';frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0';frame.title='Vídeo de '+safe(ev.Titulo||'la galería');frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.className='absolute inset-0 block w-full h-full border-0';frame.style.aspectRatio='16 / 9';media.replaceChildren(frame);}else{if(document.getElementById('album-main-video'))media.replaceChildren(main);if(!mobilePhotoOverlay.classList.contains('hidden'))updateMobileOverlayMedia();main.style.opacity='0.25';main.className='w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500';const url=urlImagenGaleria(current,ev);const preload=new Image();preload.onload=()=>{main.src=url;main.style.opacity='1';};preload.onerror=()=>{main.src=placeholderImagen;main.style.opacity='1';};preload.src=url;}const mobileDownload=document.getElementById('album-mobile-photo-download');if(mobileDownload)mobileDownload.classList.toggle('hidden',isVideo);document.getElementById('album-photo-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('album-photo-prev').classList.toggle('hidden',selected===0);document.getElementById('album-photo-next').classList.toggle('hidden',selected===all.length-1);document.getElementById('album-overlay-prev').classList.toggle('opacity-30',selected===0);document.getElementById('album-overlay-prev').disabled=selected===0;document.getElementById('album-overlay-next').classList.toggle('opacity-30',selected===all.length-1);document.getElementById('album-overlay-next').disabled=selected===all.length-1;if(!details.classList.contains('hidden'))updateDetails();};
+            const updateMain=()=>{const current=all[selected],media=document.getElementById('album-main-media'),isVideo=String(current).startsWith('youtube:');if(isVideo){const vid=current.slice(8);const frame=document.createElement('iframe');frame.id='album-main-video';frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?rel=0';frame.title='Vídeo de '+safe(ev.Titulo||'la galería');frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.className='absolute inset-0 block w-full h-full border-0';frame.style.objectFit='contain';media.replaceChildren(frame);}else{if(document.getElementById('album-main-video'))media.replaceChildren(main);main.style.opacity='0.25';main.className='w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500';const url=urlImagenGaleria(current,ev);const preload=new Image();preload.onload=()=>{main.src=url;main.style.opacity='1';};preload.onerror=()=>{main.src=placeholderImagen;main.style.opacity='1';};preload.src=url;}if(!mobilePhotoOverlay.classList.contains('hidden'))updateMobileOverlayMedia();const mobileDownload=document.getElementById('album-mobile-photo-download');if(mobileDownload)mobileDownload.classList.toggle('hidden',isVideo);document.getElementById('album-photo-position').textContent=`${selected+1} / ${all.length}`;document.getElementById('album-photo-prev').classList.toggle('hidden',selected===0);document.getElementById('album-photo-next').classList.toggle('hidden',selected===all.length-1);document.getElementById('album-overlay-prev').classList.toggle('opacity-30',selected===0);document.getElementById('album-overlay-prev').disabled=selected===0;document.getElementById('album-overlay-next').classList.toggle('opacity-30',selected===all.length-1);document.getElementById('album-overlay-next').disabled=selected===all.length-1;if(!details.classList.contains('hidden'))updateDetails();};
             const draw=()=>{const start=page*perPage,end=Math.min(start+perPage,all.length),holder=document.getElementById('album-thumbs');
-                document.getElementById('album-counter').textContent=`${end} de ${fotosTotal} fotografías`;
-                if(Number(holder.dataset.page)!==page){holder.dataset.page=String(page);holder.innerHTML=all.slice(start,end).map((url,i)=>`<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 border-transparent bg-zinc-800 transition-all relative" data-photo="${start+i}" aria-label="Ver fotografía ${start+i+1}"><img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="absolute inset-0 block w-full h-full object-cover" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');}
+                const indices=videosOnly?all.map((url,i)=>String(url).startsWith('youtube:')?i:-1).filter(i=>i>=0):all.slice(start,end).map((_,i)=>start+i);
+                holder.dataset.page=videosOnly?'videos':String(page);
+                holder.innerHTML=indices.map(i=>{const url=all[i],isVideo=String(url).startsWith('youtube:');return `<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 border-transparent bg-zinc-800 transition-all relative" data-photo="${i}" aria-label="${isVideo?'Ver vídeo':'Ver fotografía'} ${i+1}"><img src="${isVideo?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="absolute inset-0 block w-full h-full object-cover" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl pointer-events-none">${isVideo?'▶':''}</span></button>`;}).join('');
                 holder.querySelectorAll('button').forEach(b=>{const active=Number(b.dataset.photo)===selected;b.classList.toggle('border-brand-accent',active);b.classList.toggle('border-[3px]',active);b.classList.toggle('shadow-[0_0_0_2px_rgba(241,233,51,0.45),0_0_18px_rgba(241,233,51,0.55)]',active);});
-                document.getElementById('album-prev').disabled=page===0;document.getElementById('album-next').disabled=end>=all.length;
+                document.getElementById('album-counter').textContent=videosOnly?`${indices.length} vídeos`:`${end} de ${fotosTotal} elementos`;
+                document.getElementById('album-prev').disabled=videosOnly||page===0;document.getElementById('album-next').disabled=videosOnly||end>=all.length;
+                const filter=document.getElementById('album-videos-filter');if(filter)filter.textContent=videosOnly?'Ver todo':'Ver vídeos';
             };
-            const selectPhoto=(n)=>{selected=Math.max(0,Math.min(all.length-1,n));page=Math.floor(selected/perPage);updateMain();draw();};
+            const selectPhoto=(n)=>{selected=Math.max(0,Math.min(all.length-1,n));if(!videosOnly)page=Math.floor(selected/perPage);updateMain();draw();};
             document.getElementById('album-videos-filter')?.addEventListener('click',()=>{
-                const videos=all.map((url,i)=>({url,i})).filter(x=>String(x.url).startsWith('youtube:'));
-                const holder=document.getElementById('album-thumbs');
-                holder.innerHTML=videos.map(x=>`<button type="button" class="aspect-square rounded-lg overflow-hidden border-2 border-transparent bg-zinc-800 relative" data-photo="${x.i}" aria-label="Ver vídeo"><img src="${urlMiniaturaYouTube(x.url.slice(8))}" class="absolute inset-0 block w-full h-full object-cover"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl">▶</span></button>`).join('');
-                holder.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>selectPhoto(Number(b.dataset.photo))));
-                if(videos.length)selectPhoto(videos[0].i);
-                document.getElementById('album-counter').textContent=videos.length+' vídeos';
+                videosOnly=!videosOnly;
+                if(videosOnly){const first=all.findIndex(url=>String(url).startsWith('youtube:'));if(first>=0){selected=first;page=0;updateMain();}}
+                else page=Math.floor(selected/perPage);
+                draw();
             });
 
             let mobileTouchStartX=0,mobileTouchStartY=0;
@@ -1619,7 +1626,7 @@
             details.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download, #player-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();return;}e.stopPropagation();});
             root.addEventListener('click',e=>{if(!e.target.closest('#album-main-photo')&&!e.target.closest('#album-photo-details'))details.classList.add('hidden');});
             document.addEventListener('click',e=>{if(!root.contains(e.target))details.classList.add('hidden');});
-            document.getElementById('album-thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;stopPlay();selected=Number(b.dataset.photo);updateMain();draw();openMobilePhoto();});
+            document.getElementById('album-thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;stopPlay();selectPhoto(Number(b.dataset.photo));openMobilePhoto();});
             root.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();}});
             document.getElementById('player-info').addEventListener('click',e=>{if(e.target.closest('#player-free-download'))downloadSelected();});
             document.getElementById('player-download-shortcut')?.addEventListener('click',downloadSelected);
