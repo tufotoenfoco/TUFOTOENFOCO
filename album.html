@@ -1379,6 +1379,9 @@
                 if (pageMode) { document.getElementById('main-content-sections')?.classList.add('hidden'); if(pageMode==='album') await renderAlbumPage(gals); else renderDynamicPage(pageMode,gals); }
 
                 if (pageMode === 'album') {
+                    // El álbum salía aquí antes de rellenar el menú «Categorías» del encabezado.
+                    window._tfeGaleriasParaMenu = gals;
+                    actualizarMenusDinamicos(gals);
                     document.getElementById('main-header')?.classList.remove('hidden');
                     document.getElementById('main-footer')?.classList.remove('hidden');
                     if (splash) { splash.classList.add('fade-out-splash'); setTimeout(() => splash.style.display = 'none', 600); }
@@ -1581,6 +1584,7 @@
             // Visor de fotografía para móvil y escritorio.
             const mobilePhotoOverlay=document.createElement('div');
             mobilePhotoOverlay.id='album-mobile-photo-overlay';
+            mobilePhotoOverlay.style.zIndex='99990'; // la clase z-[99990] no existe en el tailwind.css compilado: sin esto el encabezado tapaba el botón ×
             mobilePhotoOverlay.className='fixed inset-0 z-[99990] hidden items-center justify-center bg-black/95 p-3 md:p-6';
             mobilePhotoOverlay.innerHTML=`<div class="flex h-full w-full flex-col items-center">
               <div class="flex w-full shrink-0 items-center justify-end pt-[max(4px,env(safe-area-inset-top))] pb-2">
@@ -1726,7 +1730,7 @@
                 holder.querySelectorAll('button').forEach(b=>{const active=Number(b.dataset.photo)===selected;b.classList.toggle('border-brand-accent',active);b.classList.toggle('border-[3px]',active);b.classList.toggle('shadow-[0_0_0_2px_rgba(241,233,51,0.45),0_0_18px_rgba(241,233,51,0.55)]',active);});
                 document.getElementById('album-counter').textContent=videosOnly?`${indices.length} vídeos`:`${end} de ${fotosTotal} elementos`;
                 document.getElementById('album-prev').disabled=videosOnly||page===0;document.getElementById('album-next').disabled=videosOnly||end>=all.length;
-                const filter=document.getElementById('album-videos-filter');if(filter){filter.textContent=videosOnly?'Ver fotos':'Ver vídeos';filter.setAttribute('aria-pressed',videosOnly?'true':'false');}
+                const filter=document.getElementById('album-videos-filter');if(filter){filter.textContent=videosOnly?'Ver álbum':'Ver vídeos';filter.setAttribute('aria-pressed',videosOnly?'true':'false');}
             };
             const selectPhoto=(n)=>{selected=Math.max(0,Math.min(all.length-1,n));if(!videosOnly)page=Math.floor(selected/perPage);updateMain();draw();};
             const enterVideosFilter=()=>{
@@ -1768,7 +1772,7 @@
             details.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download, #player-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();return;}e.stopPropagation();});
             root.addEventListener('click',e=>{if(!e.target.closest('#album-main-photo')&&!e.target.closest('#album-photo-details'))details.classList.add('hidden');});
             document.addEventListener('click',e=>{if(!root.contains(e.target))details.classList.add('hidden');});
-            document.getElementById('album-thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;stopPlay();const n=Number(b.dataset.photo);selectPhoto(n);if(isVideoItem(n)){document.getElementById('album-main-media').scrollIntoView({block:'nearest',behavior:'smooth'});}else if(window.matchMedia('(max-width: 767px)').matches)openMobilePhoto();});
+            document.getElementById('album-thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-photo]');if(!b)return;stopPlay();const n=Number(b.dataset.photo);selectPhoto(n);if(isVideoItem(n)){document.getElementById('album-main-media').scrollIntoView({block:'nearest',behavior:'smooth'});}else openMobilePhoto();});
             root.addEventListener('click',e=>{const btn=e.target.closest('#album-free-download');if(btn){e.preventDefault();e.stopPropagation();downloadSelected();}});
             document.getElementById('player-info').addEventListener('click',e=>{if(e.target.closest('#player-free-download'))downloadSelected();});
             document.getElementById('player-download-shortcut')?.addEventListener('click',downloadSelected);
@@ -1864,11 +1868,12 @@
         }
 
         function actualizarMenusDinamicos(datos) {
+            const categoriasConAlbumVisible = new Set(datos.filter(e => e && e.Visible !== false && String(e.Visible).toUpperCase() !== 'FALSE').map(e => categoriaEfectiva(e)).filter(Boolean));
             const claveMenuCategoria = valor => String(valor || '').trim().toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');
             const categoriasPrincipales = [...new Set([...(window.categoriasOrdenadas || []), ...(window.categoriasDisponibles || [])].map(v => String(v || '').trim()).filter(Boolean))]
                 .filter(cat => !['sin balon', 'cultura', 'mas deportes', 'general'].includes(claveMenuCategoria(cat)))
-                .filter(cat => gals.some(e => claveMenuCategoria(e.Categoria_Header) === claveMenuCategoria(cat)));
-            const usadasEnMasDeportes = [...new Set(datos.filter(e => checkIsTrue(e.Es_Mas_Deportes)).map(e => String(e.Categoria_Mas_Deportes || '').trim()).filter(Boolean))];
+                .filter(cat => datos.some(e => claveMenuCategoria(e.Categoria_Header) === claveMenuCategoria(cat)));
+            const usadasEnMasDeportes = [...new Set(datos.filter(e => checkIsTrue(e.Es_Mas_Deportes) && e.Categoria_Mas_Deportes && categoriasConAlbumVisible.has(String(e.Categoria_Mas_Deportes).trim())).map(e => String(e.Categoria_Mas_Deportes || '').trim()).filter(Boolean))];
             const ordenM = window.categoriasMasDeportesOrdenadas || [];
             const masDeportes = [...ordenM.filter(item => usadasEnMasDeportes.includes(item)), ...usadasEnMasDeportes.filter(item => !ordenM.includes(item))];
             const renderLinks = (items, desktopId, mobileId, emptyMsg) => {
