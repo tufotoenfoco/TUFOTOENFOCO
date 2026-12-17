@@ -561,6 +561,20 @@
         }
     </style>
 
+    <style id="tfe-modal-video-css">
+        /* Contenedor multimedia del visor: separado de las flechas y de la barra de información. */
+        #modal-gal-media-stage { container-type: size; }
+        #modal-gal-video-holder { position: absolute; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; background: #000; }
+        #modal-gal-video-holder.is-active { display: flex; }
+        #modal-gal-video-box { position: relative; width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; }
+        @supports (width: 1cqh) { #modal-gal-video-box { width: min(100%, calc(100cqh * 16 / 9)); } }
+        #modal-gal-video-box iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: #000; }
+        .tfe-play-overlay { position: absolute; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        .tfe-play-badge { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 9999px; background: rgba(0,0,0,.65); border: 1px solid rgba(255,255,255,.7); }
+        .tfe-play-badge svg { width: 20px; height: 20px; margin-left: 2px; fill: #fff; }
+        #modal-btn-ver-video[hidden], #modal-btn-ver-video.hidden { display: none !important; }
+    </style>
+
     <div id="modal-galeria-vista" class="fixed inset-0 z-[120] bg-black/95 backdrop-blur-md hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
         <div class="bg-brand-base w-full max-w-[96vw] h-[94vh] md:h-[92vh] rounded-2xl flex flex-col relative overflow-hidden shadow-2xl border border-zinc-800 transform scale-95 transition-transform duration-300" id="modal-galeria-content">
             <button id="btn-cerrar-galeria" class="absolute top-4 right-4 z-50 bg-black/50 hover:bg-brand-accent hover:text-black text-white rounded-full p-2 transition-colors focus:outline-none">
@@ -570,6 +584,7 @@
                 <div class="flex flex-wrap items-center gap-2 mb-3">
                     <a id="modal-btn-comprar-top" href="#" target="_blank" rel="noopener noreferrer" class="tfe-buy-top items-center justify-center px-4 py-2 bg-brand-accent hover:bg-white text-black text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Tu recuerdo sin logo · descárgalo aquí</a>
                     <a id="modal-btn-ver-album" href="album.html" class="inline-flex w-fit items-center justify-center px-4 py-2 border border-zinc-600 hover:border-brand-accent hover:text-brand-accent text-white text-xs font-bold uppercase tracking-widest rounded-md transition-colors">Ver álbum</a>
+                    <button id="modal-btn-ver-video" type="button" hidden class="hidden w-fit items-center justify-center px-4 py-2 border border-brand-accent text-brand-accent text-xs font-bold uppercase tracking-widest rounded-md transition-colors hover:bg-brand-accent hover:text-black">Ver vídeo</button>
                     <a id="modal-btn-comprar-mobile" href="#" target="_blank" rel="noopener noreferrer" aria-label="Comprar recuerdo sin logo" title="Comprar recuerdo sin logo" class="tfe-mobile-action items-center justify-center w-12 h-[34px] bg-brand-accent text-black rounded-md shadow transition-transform active:scale-95">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     </a>
@@ -582,7 +597,8 @@
                 <p id="modal-gal-resultados" class="hidden text-brand-accent text-sm md:text-base mt-2"></p>
             </div>
             <div class="flex flex-col lg:flex-row flex-grow min-h-0 bg-brand-base relative">
-                <div class="flex-grow relative flex items-center justify-center bg-brand-base overflow-hidden group">
+                <div id="modal-gal-media-stage" class="flex-grow min-w-0 min-h-0 relative flex items-center justify-center bg-brand-base overflow-hidden group">
+                    <div id="modal-gal-video-holder" aria-live="polite"><div id="modal-gal-video-box"></div></div>
                     <img id="modal-gal-img-principal" src="" class="w-full h-full object-contain relative z-10 select-none transition-opacity duration-300">
                     <button id="modal-gal-prev" class="absolute left-4 z-50 bg-black/60 border-2 border-brand-accent text-brand-accent p-2 md:p-3 rounded-full hover:bg-brand-accent hover:text-black transition-all focus:outline-none opacity-0 group-hover:opacity-100 hidden md:block">
                         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M15.75 19.5L8.25 12l7.5-7.5"></path></svg>
@@ -590,7 +606,7 @@
                     <button id="modal-gal-next" class="absolute right-4 z-50 bg-black/60 border-2 border-brand-accent text-brand-accent p-2 md:p-3 rounded-full hover:bg-brand-accent hover:text-black transition-all focus:outline-none opacity-0 group-hover:opacity-100 hidden md:block">
                         <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M8.25 4.5l7.5 7.5-7.5 7.5"></path></svg>
                     </button>
-                    <div class="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-gradient-to-t from-black/90 via-black/60 to-transparent z-30 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+                    <div id="modal-gal-info-overlay" class="absolute bottom-0 left-0 right-0 p-4 md:p-6 bg-gradient-to-t from-black/90 via-black/60 to-transparent z-30 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
                         <div class="text-white">
                             <div class="flex items-center gap-2 mb-1">
                                 <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
@@ -927,6 +943,7 @@
                 document.body.style.overflow = 'hidden'; 
             } else {
                 modal.classList.add('opacity-0');
+                if(modal.id === 'modal-galeria-vista' && typeof tfeLimpiarVideoModal === 'function') tfeLimpiarVideoModal();
                 if(modal.querySelector('div.scale-95') === false && modal.querySelector('div')) modal.querySelector('div').classList.add('scale-95');
                 if(modal.querySelector('img')) modal.querySelector('img').classList.add('scale-95');
                 setTimeout(() => { 
@@ -970,58 +987,99 @@
                 return [];
             }
         }
+                function obtenerVideosYouTube(ev) {
+            const value = ev && ev.Videos;
+            const raw = Array.isArray(value) ? value : String(value || '').trim().split(/[\s,;\n]+/).filter(Boolean);
+            const ids = raw.map(item => {
+                const text = String(item || '').trim();
+                if (/^[A-Za-z0-9_-]{11}$/.test(text)) return text;
+                const match = text.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/|v\/))([A-Za-z0-9_-]{11})/i);
+                return match ? match[1] : null;
+            }).filter(Boolean);
+            return [...new Set(ids)];
+        }
+        // mqdefault (16:9 real, sin bandas negras). hqdefault/sddefault llevan bandas negras dentro de la propia imagen.
+        function urlMiniaturaYouTube(id, calidad){return 'https://img.youtube.com/vi/'+id+'/'+(calidad==='max'?'maxresdefault':'mqdefault')+'.jpg';}
+        function esElementoVideo(url){return String(url||'').startsWith('youtube:');}
         function obtenerNumerosDestacados(ev) {
             return String(ev.Fotos_Destacadas ?? ev.Fotos_destacadas ?? ev['Fotos destacadas'] ?? '')
                 .split(',').map(v=>parseInt(v.trim(),10)).filter(Number.isFinite);
         }
+        let tokenModalGaleria = 0;
+        let modalQuiereVideo = false;
+        // Orden de los elementos: primera foto, primer vídeo, resto de vídeos y después el resto de fotos (igual que en el álbum).
+        function ordenarElementosModal(fotos, videos){
+            return [...(fotos.length?[fotos[0]]:[]),...videos.map(v=>'youtube:'+v),...fotos.slice(1)];
+        }
+        function tfeLimpiarVideoModal(){
+            const frame=document.getElementById('modal-gal-video-frame');
+            if(frame){try{frame.src='about:blank';}catch(_){ } frame.remove();}
+            document.getElementById('modal-gal-video-holder')?.classList.remove('is-active');
+            const img=document.getElementById('modal-gal-img-principal');
+            if(img){img.style.visibility='';}
+            document.getElementById('modal-gal-info-overlay')?.classList.remove('hidden');
+        }
+        function actualizarAccionesModal(){
+            const ev=eventoModalActual||{};
+            const esVideo=esElementoVideo(arrayFotosActuales[indexFotoActual]);
+            const free=checkIsTrue(ev.Descarga_Gratis ?? ev.Descarga ?? ev['Descarga gratis']);
+            const hasLink=/^https?:\/\//i.test(String(urlCompraActual||'').trim());
+            const mostrarFoto=!esVideo;
+            document.getElementById('modal-btn-descargar')?.classList.toggle('is-visible',free&&mostrarFoto);
+            document.getElementById('modal-btn-descargar-mobile')?.classList.toggle('is-visible',free&&mostrarFoto);
+            document.getElementById('modal-btn-comprar')?.classList.toggle('is-visible',hasLink&&mostrarFoto);
+            document.getElementById('modal-btn-comprar-top')?.classList.toggle('is-visible',hasLink&&mostrarFoto);
+            document.getElementById('modal-btn-comprar-mobile')?.classList.toggle('is-visible',hasLink&&mostrarFoto);
+        }
         window.abrirModalGaleria = async function(idEv) {
             const ev=window.eventosGlobal[idEv]; if(!ev)return;
+            const token=++tokenModalGaleria;
+            modalQuiereVideo=false;
+            tfeLimpiarVideoModal();
             eventoModalActual=ev;
             tfeRegistrarEstadistica('view', ev, 'vista_previa');
             const albumLink=document.getElementById('modal-btn-ver-album');
             if(albumLink) albumLink.href='album.html?id='+codificarIdAlbum(ev.ID_Evento||ev.ID_evento||ev.ID||'');
+            const videos=obtenerVideosYouTube(ev);
+            const videoBtn=document.getElementById('modal-btn-ver-video');
+            if(videoBtn){
+                const hayVideos=videos.length>0;
+                videoBtn.hidden=!hayVideos;
+                videoBtn.classList.toggle('hidden',!hayVideos);
+                videoBtn.classList.toggle('inline-flex',hayVideos);
+            }
             document.getElementById('modal-gal-titulo').textContent=ev.Titulo||'';
             document.getElementById('modal-gal-desc').textContent=ev.Descripcion_Larga||ev.Descripcion_Corta||'';
             const resultadosEl=document.getElementById('modal-gal-resultados');
             if(resultadosEl){resultadosEl.textContent=String(ev.Resultados||'').trim();resultadosEl.classList.toggle('hidden',!resultadosEl.textContent); }
             document.getElementById('modal-gal-lugar').textContent=ev.Lugar||'';
             document.getElementById('modal-gal-fecha').textContent=ev.Fecha||'';
-            const free=checkIsTrue(ev.Descarga_Gratis ?? ev.Descarga ?? ev['Descarga gratis']);
             urlCompraActual=String(ev.Link_Compra||'').trim();
             const hasLink=/^https?:\/\//i.test(urlCompraActual);
-            document.getElementById('modal-btn-descargar').classList.toggle('is-visible',free);
-            const bottomBuy=document.getElementById('modal-btn-comprar');
-            bottomBuy.classList.toggle('is-visible',hasLink);
             const topBuy=document.getElementById('modal-btn-comprar-top');
-            topBuy.classList.toggle('is-visible',hasLink); if(hasLink)topBuy.href=urlCompraActual;
-            if(hasLink)bottomBuy.href=urlCompraActual;
-            const mobileBuy=document.getElementById('modal-btn-comprar-mobile');
-            mobileBuy.classList.toggle('is-visible',hasLink); if(hasLink)mobileBuy.href=urlCompraActual;
-            document.getElementById('modal-btn-descargar-mobile').classList.toggle('is-visible',free);
+            if(hasLink)topBuy.href=urlCompraActual;
+            if(hasLink)document.getElementById('modal-btn-comprar').href=urlCompraActual;
+            if(hasLink)document.getElementById('modal-btn-comprar-mobile').href=urlCompraActual;
+            arrayFotosActuales=[];indexFotoActual=0;
+            actualizarAccionesModal();
             toggleModal(document.getElementById('modal-galeria-vista'),true);
             const main=document.getElementById('modal-gal-img-principal');
             main.src=svgCamara; main.alt='Cargando fotografía';
-            arrayFotosActuales=[];indexFotoActual=0;
             document.getElementById('modal-gal-thumbs-container').innerHTML='';
             const id=ev.ID_Evento||ev.ID_evento||ev.ID||'';
             const photos=await fetchFotosDesdeBackblaze(id);
+            if(token!==tokenModalGaleria)return; // se cerró o se abrió otra galería mientras cargaban las fotos
             const nums=obtenerNumerosDestacados(ev);
             const photoNum=u=>Number(((u.split('/').pop()||'').match(/(\d+)(?=\.[^.]+$)/)||[])[1]||0);
             const featured=nums.map(n=>photos.find(u=>photoNum(u)===n)).filter(Boolean);
             const featuredSet=new Set(featured);
-            arrayFotosActuales=[...featured,...photos.filter(u=>!featuredSet.has(u))];
-            if(!arrayFotosActuales.length&&ev.Foto_Cabecera)arrayFotosActuales=[ev.Foto_Cabecera];
+            const fotosOrdenadas=[...featured,...photos.filter(u=>!featuredSet.has(u))];
+            if(!fotosOrdenadas.length&&ev.Foto_Cabecera)fotosOrdenadas.push(ev.Foto_Cabecera);
+            arrayFotosActuales=ordenarElementosModal(fotosOrdenadas,videos);
+            if(modalQuiereVideo){const v=arrayFotosActuales.findIndex(esElementoVideo);if(v>=0)indexFotoActual=v;}
             dibujarMiniaturasModal();actualizarFotoModal();
         };
-        function actualizarFotoModal() {
-            const img=document.getElementById('modal-gal-img-principal'), url=arrayFotosActuales[indexFotoActual];
-            if(!url){img.src=svgCamara;return;}
-            img.style.opacity='.35';
-            const preload=new Image();preload.decoding='async';
-            const displayUrl=urlImagenGaleria(url,eventoModalActual);
-            preload.onload=()=>{img.src=displayUrl;img.style.opacity='1';};
-            preload.onerror=()=>{img.src=svgCamara;img.style.opacity='1';};
-            preload.src=urlImagenGaleria(url,eventoModalActual);
+        function marcarMiniaturaActivaModal(){
             document.querySelectorAll('.gal-thumb').forEach((el,i)=>{
                 el.classList.toggle('border-brand-accent',i===indexFotoActual);
                 el.classList.toggle('opacity-100',i===indexFotoActual);
@@ -1031,12 +1089,57 @@
             const active=document.querySelectorAll('.gal-thumb')[indexFotoActual];
             if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
         }
+        function actualizarFotoModal() {
+            const img=document.getElementById('modal-gal-img-principal'), url=arrayFotosActuales[indexFotoActual];
+            const holder=document.getElementById('modal-gal-video-holder'), box=document.getElementById('modal-gal-video-box');
+            if(!url){tfeLimpiarVideoModal();img.src=svgCamara;actualizarAccionesModal();return;}
+            if(esElementoVideo(url)){
+                let frame=document.getElementById('modal-gal-video-frame');
+                if(!frame){
+                    frame=document.createElement('iframe');
+                    frame.id='modal-gal-video-frame';
+                    frame.title='Reproductor de YouTube';
+                    frame.allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                    frame.allowFullscreen=true;
+                    frame.referrerPolicy='strict-origin-when-cross-origin';
+                    box.appendChild(frame);
+                }
+                const wanted='https://www.youtube-nocookie.com/embed/'+url.slice(8)+'?autoplay=0&playsinline=1&rel=0';
+                if(frame.getAttribute('src')!==wanted)frame.src=wanted;
+                holder.classList.add('is-active');
+                img.style.visibility='hidden';
+                document.getElementById('modal-gal-info-overlay')?.classList.add('hidden');
+                actualizarAccionesModal();
+                marcarMiniaturaActivaModal();
+                return;
+            }
+            tfeLimpiarVideoModal();
+            actualizarAccionesModal();
+            img.style.opacity='.35';
+            const preload=new Image();preload.decoding='async';
+            const displayUrl=urlImagenGaleria(url,eventoModalActual);
+            preload.onload=()=>{img.src=displayUrl;img.style.opacity='1';};
+            preload.onerror=()=>{img.src=svgCamara;img.style.opacity='1';};
+            preload.src=displayUrl;
+            marcarMiniaturaActivaModal();
+        }
         function cambiarFotoModal(d){if(!arrayFotosActuales.length)return;indexFotoActual=(indexFotoActual+d+arrayFotosActuales.length)%arrayFotosActuales.length;actualizarFotoModal();}
+        document.getElementById('modal-btn-ver-video')?.addEventListener('click',(event)=>{
+            event.preventDefault();event.stopPropagation();
+            const primero=arrayFotosActuales.findIndex(esElementoVideo);
+            if(primero>=0){indexFotoActual=primero;actualizarFotoModal();}
+            else modalQuiereVideo=true; // las fotos aún se están cargando: se saltará al primer vídeo al terminar
+        });
         window.irAFotoModal=i=>{if(i>=0&&i<arrayFotosActuales.length){indexFotoActual=i;actualizarFotoModal();}};
         function dibujarMiniaturasModal(){
-            document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`
-                <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb w-24 h-24 lg:w-full lg:h-32 rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
-                <img src="${urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/20 group-hover:bg-transparent pointer-events-none"></span></button>`).join('');
+            document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>{
+                const esVideo=esElementoVideo(url);
+                const src=esVideo?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual);
+                const badge=esVideo?'<span class="tfe-play-overlay"><span class="tfe-play-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span>':'';
+                return `
+                <button type="button" onclick="irAFotoModal(${i})" aria-label="${esVideo?'Ver vídeo':'Ver fotografía'} ${i+1}" data-tipo="${esVideo?'video':'foto'}" class="gal-thumb w-24 h-24 lg:w-full lg:h-32 rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
+                <img src="${src}" alt="Miniatura ${i+1}" class="w-full h-full object-cover" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/20 group-hover:bg-transparent pointer-events-none"></span>${badge}</button>`;
+            }).join('');
         }
         function extensionDesdeMime(mime, urlOriginal) {
             const tipos = { 'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/avif': 'avif', 'image/tiff': 'tif', 'image/gif': 'gif', 'image/heif': 'heif' };
@@ -1074,7 +1177,7 @@
 
         async function descargarFotoSeleccionada(){
             const url = arrayFotosActuales[indexFotoActual];
-            if (!url) return;
+            if (!url || String(url).startsWith('youtube:')) return;
             const downloadUrl = urlDescargaFoto(url, eventoModalActual);
             const fallbackUrl = urlVistaFotoWorker(url, eventoModalActual);
             if (!downloadUrl || !fallbackUrl) {
