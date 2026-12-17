@@ -460,7 +460,7 @@
     <div id="footer-placeholder"></div>
 
     <style>
-        #modal-gal-media-stage iframe { width: 100%; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 16 / 9; background: #000; }
+        #modal-gal-media-stage iframe { position: absolute; inset: 0; display: block; width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; border: 0; background: #000; }
         .tfe-buy-top { display: none !important; }
         .tfe-bottom-action { display: none !important; }
         .tfe-bottom-action.is-visible { display: inline-flex !important; }
@@ -906,7 +906,14 @@
             if(albumLink) albumLink.href='album.html?id='+codificarIdAlbum(ev.ID_Evento||ev.ID_evento||ev.ID||'');
             const videosEvento=obtenerVideosYouTube(ev);
             const videoLink=document.getElementById('modal-btn-ver-video');
-            if(videoLink){videoLink.style.display=videosEvento.length?'inline-flex':'none';videoLink.classList.toggle('hidden',!videosEvento.length);videoLink.textContent='Ver vídeo';videoLink.setAttribute('aria-label',videosEvento.length>1?'Ver vídeos de esta galería':'Ver vídeo de esta galería');}
+            if(videoLink){
+                const hayVideos=videosEvento.length>0;
+                videoLink.classList.toggle('hidden',!hayVideos);
+                videoLink.hidden=!hayVideos;
+                videoLink.style.setProperty('display',hayVideos?'inline-flex':'none','important');
+                videoLink.textContent=videosEvento.length>1?'Ver vídeos':'Ver vídeo';
+                videoLink.setAttribute('aria-label',videosEvento.length>1?'Ver vídeos de esta galería':'Ver vídeo de esta galería');
+            }
 
             document.getElementById('modal-gal-titulo').textContent=ev.Titulo||'';
             document.getElementById('modal-gal-desc').textContent=ev.Descripcion_Larga||ev.Descripcion_Corta||'';
@@ -949,7 +956,7 @@
             if(String(url).startsWith('youtube:')){
                 const vid=url.slice(8),stage=document.getElementById('modal-gal-media-stage');
                 let frame=document.getElementById('modal-gal-video-frame');
-                if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.title='Reproductor de YouTube';frame.className='absolute inset-0 block w-full h-full min-w-0 min-h-0 z-40 border-0 bg-black';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';stage.appendChild(frame);}
+                if(!frame){frame=document.createElement('iframe');frame.id='modal-gal-video-frame';frame.title='Reproductor de YouTube';frame.className='absolute inset-0 block w-full h-full min-w-0 min-h-0 z-40 border-0 bg-black';frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:40;';frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';stage.appendChild(frame);}
                 frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=0&playsinline=1&rel=0';
                 img.style.display='none';
                 document.getElementById('modal-btn-descargar')?.classList.remove('is-visible');document.getElementById('modal-btn-descargar-mobile')?.classList.remove('is-visible');
@@ -973,18 +980,24 @@
             if(active)active.scrollIntoView({block:'nearest',inline:'nearest',behavior:'smooth'});
         }
         function cambiarFotoModal(d){if(!arrayFotosActuales.length)return;indexFotoActual=(indexFotoActual+d+arrayFotosActuales.length)%arrayFotosActuales.length;actualizarFotoModal();}
-        document.getElementById('modal-btn-ver-video')?.addEventListener('click',()=>{
+        document.getElementById('modal-btn-ver-video')?.addEventListener('click',(event)=>{
+            event.preventDefault();event.stopPropagation();
             let firstVideo=arrayFotosActuales.findIndex(url=>String(url||'').startsWith('youtube:'));
             if(firstVideo<0){
                 const videos=obtenerVideosYouTube(eventoModalActual||{});
-                if(videos.length){arrayFotosActuales=[...videos.map(id=>'youtube:'+id),...arrayFotosActuales];firstVideo=0;dibujarMiniaturasModal();}
+                if(videos.length){
+                    const firstPhoto=arrayFotosActuales.find(url=>!String(url||'').startsWith('youtube:'));
+                    const otherPhotos=arrayFotosActuales.filter(url=>!String(url||'').startsWith('youtube:')&&url!==firstPhoto);
+                    arrayFotosActuales=[...(firstPhoto?[firstPhoto]:[]),'youtube:'+videos[0],...otherPhotos,...videos.slice(1).map(id=>'youtube:'+id)];
+                    firstVideo=firstPhoto?1:0;dibujarMiniaturasModal();
+                }
             }
             if(firstVideo>=0){indexFotoActual=firstVideo;actualizarFotoModal();}
         });
         window.irAFotoModal=i=>{if(i>=0&&i<arrayFotosActuales.length){indexFotoActual=i;actualizarFotoModal();}};
         function dibujarMiniaturasModal(){
             document.getElementById('modal-gal-thumbs-container').innerHTML=arrayFotosActuales.map((url,i)=>`
-                <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb relative block w-24 aspect-square lg:w-full lg:aspect-square rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
+                <button type="button" onclick="irAFotoModal(${i})" aria-label="Ver fotografía ${i+1}" class="gal-thumb relative block w-24 h-24 aspect-square lg:w-full lg:h-auto lg:aspect-square rounded-lg overflow-hidden border-2 ${i===0?'border-brand-accent opacity-100':'border-transparent opacity-50'} cursor-pointer hover:opacity-100 transition-all flex-shrink-0 relative group bg-[#121212]">
                 <img src="${String(url).startsWith('youtube:')?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,eventoModalActual)}" alt="Miniatura ${i+1}" class="absolute inset-0 block w-full h-full object-cover object-center" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 bg-black/30 flex items-center justify-center text-white text-2xl pointer-events-none">${String(url).startsWith('youtube:')?'▶':''}</span></button>`).join('');
         }
         function extensionDesdeMime(mime, urlOriginal) {

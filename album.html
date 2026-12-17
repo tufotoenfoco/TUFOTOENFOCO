@@ -1454,7 +1454,7 @@
               ${/^https?:\/\//i.test(linkCompra)?`<div class="mt-7 border-y border-zinc-800 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"><p class="text-gray-300 text-sm md:text-base">Tu apoyo me permite seguir capturando momentos y creando recuerdos. ¡Gracias!</p><a href="${safe(linkCompra)}" target="_blank" rel="noopener noreferrer" class="shrink-0 px-5 py-3 bg-brand-accent text-black font-bold text-xs uppercase tracking-wider rounded-md hover:bg-white transition-colors">Tu recuerdo sin logotipo · descárgalo aquí</a></div>`:''}
               <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-5 mt-8 items-start">
                 <div>
-                  <div id="album-main-media" class="relative w-full aspect-video min-h-[220px] max-h-[78vh] bg-black rounded-xl overflow-hidden flex items-center justify-center border border-zinc-800 shadow-none">
+                  <div id="album-main-media" class="relative isolate w-full aspect-video min-h-[220px] max-h-[78vh] bg-black rounded-xl overflow-hidden flex items-center justify-center border border-zinc-800 shadow-none">
                     <img id="album-main-photo" src="${String(all[0]).startsWith('youtube:')?urlMiniaturaYouTube(all[0].slice(8)):urlImagenGaleria(all[0],ev)}" alt="${safe(ev.Titulo||'Fotografía del álbum')}" class="w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500" title="Pulsa para ver los datos de esta fotografía">
                     
                     <button id="album-photo-prev" type="button" aria-label="Fotografía anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-black/70 border border-white/30 text-white rounded-full w-12 h-12 text-2xl hover:bg-brand-accent hover:text-black">‹</button>
@@ -1591,17 +1591,24 @@
             const updateDetails=()=>{document.getElementById('album-photo-details').innerHTML=photoInfoHtml();document.getElementById('album-photo-details').classList.remove('hidden');};
             const updateMain=()=>{
                 const current=all[selected],media=document.getElementById('album-main-media'),isVideo=String(current||'').startsWith('youtube:');
+                let frame=document.getElementById('album-main-video');
                 if(isVideo){
-                    const vid=current.slice(8),frame=document.createElement('iframe');
-                    frame.id='album-main-video';frame.src='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=0&playsinline=1&rel=0';
-                    frame.title='Vídeo de '+safe(ev.Titulo||'la galería');
-                    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-                    frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';
-                    frame.className='absolute inset-0 block w-full h-full min-w-0 min-h-0 border-0';
-                    media.replaceChildren(frame);
+                    const vid=current.slice(8);
+                    if(!frame){
+                        frame=document.createElement('iframe');
+                        frame.id='album-main-video';
+                        frame.title='Reproductor de YouTube';
+                        frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+                        frame.allowFullscreen=true;frame.loading='eager';frame.referrerPolicy='strict-origin-when-cross-origin';
+                        frame.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:5;';
+                        media.appendChild(frame);
+                    }
+                    const wanted='https://www.youtube-nocookie.com/embed/'+vid+'?autoplay=0&playsinline=1&rel=0';
+                    if(frame.src!==wanted)frame.src=wanted;
+                    main.style.visibility='hidden';main.style.opacity='0';
                 }else{
-                    if(!media.contains(main))media.replaceChildren(main);
-                    main.style.visibility='visible';main.style.opacity='0.25';
+                    if(frame){frame.src='about:blank';frame.remove();}
+                    main.style.display='block';main.style.visibility='visible';main.style.opacity='0.25';
                     main.className='block w-full h-full max-h-[78vh] object-contain cursor-pointer transition-opacity duration-500';
                     const url=urlImagenGaleria(current,ev),preload=new Image();
                     preload.onload=()=>{main.src=url;main.style.opacity='1';};
@@ -1619,7 +1626,7 @@
             const draw=()=>{const start=page*perPage,end=Math.min(start+perPage,all.length),holder=document.getElementById('album-thumbs');
                 const indices=videosOnly?all.map((url,i)=>String(url).startsWith('youtube:')?i:-1).filter(i=>i>=0):all.slice(start,end).map((_,i)=>start+i);
                 holder.dataset.page=videosOnly?'videos':String(page);
-                holder.innerHTML=indices.map(i=>{const url=all[i],isVideo=String(url).startsWith('youtube:');return `<button type="button" class="relative block w-full aspect-square min-w-0 overflow-hidden rounded-lg border-2 border-transparent bg-zinc-800 transition-all" data-photo="${i}" aria-label="${isVideo?'Ver vídeo':'Ver fotografía'} ${i+1}"><img src="${isVideo?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="absolute inset-0 block w-full h-full object-cover object-center" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl pointer-events-none">${isVideo?'▶':''}</span></button>`;}).join('');
+                holder.innerHTML=indices.map(i=>{const url=all[i],isVideo=String(url).startsWith('youtube:');return `<button type="button" class="relative block w-full aspect-square h-auto min-w-0 min-h-0 overflow-hidden rounded-lg border-2 border-transparent bg-zinc-800 transition-all" data-photo="${i}" aria-label="${isVideo?'Ver vídeo':'Ver fotografía'} ${i+1}"><img src="${isVideo?urlMiniaturaYouTube(url.slice(8)):urlImagenGaleria(url,ev)}" loading="lazy" decoding="async" class="absolute inset-0 block w-full h-full object-cover object-center" style="object-fit:cover" onerror="this.onerror=null;this.src='${placeholderImagen}'"><span class="absolute inset-0 flex items-center justify-center bg-black/25 text-white text-3xl pointer-events-none">${isVideo?'▶':''}</span></button>`;}).join('');
                 holder.querySelectorAll('button').forEach(b=>{const active=Number(b.dataset.photo)===selected;b.classList.toggle('border-brand-accent',active);b.classList.toggle('border-[3px]',active);b.classList.toggle('shadow-[0_0_0_2px_rgba(241,233,51,0.45),0_0_18px_rgba(241,233,51,0.55)]',active);});
                 document.getElementById('album-counter').textContent=videosOnly?`${indices.length} vídeos`:`${end} de ${fotosTotal} elementos`;
                 document.getElementById('album-prev').disabled=videosOnly||page===0;document.getElementById('album-next').disabled=videosOnly||end>=all.length;
